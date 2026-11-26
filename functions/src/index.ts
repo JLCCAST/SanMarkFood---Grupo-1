@@ -11,3 +11,5 @@ export { vencimientos } from "./vencimientos.js";
 export { analizarResena } from "./analizarResena.js";
 export { resumenResenas } from "./resumenResenas.js";
 export { datosIniciales } from "./datosIniciales.js";
+export { eliminarCuenta } from "./eliminarCuenta.js";
+export { rankingPlatos } from "./rankingPlatos.js";

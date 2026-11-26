@@ -5,10 +5,12 @@ import com.equipo.sanmarkfood.restaurante.data.repository.BorradorMenuRepository
 import com.equipo.sanmarkfood.restaurante.data.repository.DatosInicialesRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.DispositivosRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.MenuRepositoryImpl
+import com.equipo.sanmarkfood.restaurante.data.repository.DashboardRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.MetricasRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.PedidosRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.ReservasRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.PizarraRepositoryImpl
+import com.equipo.sanmarkfood.restaurante.data.repository.LecturaCartaRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.RestauranteRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.VerificacionTelefonoRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.RevisionRepositoryImpl
@@ -18,10 +20,12 @@ import com.equipo.sanmarkfood.restaurante.domain.repository.BorradorMenuReposito
 import com.equipo.sanmarkfood.restaurante.domain.repository.DatosInicialesRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.DispositivosRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.MenuRepository
+import com.equipo.sanmarkfood.restaurante.domain.repository.DashboardRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.MetricasRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.PedidosRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.ReservasRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.PizarraRepository
+import com.equipo.sanmarkfood.restaurante.domain.repository.LecturaCartaRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.RestauranteRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.VerificacionTelefonoRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.RevisionRepository
@@ -58,6 +62,10 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindLecturaCartaRepository(impl: LecturaCartaRepositoryImpl): LecturaCartaRepository
+
+    @Binds
+    @Singleton
     abstract fun bindVerificacionTelefonoRepository(
         impl: VerificacionTelefonoRepositoryImpl
     ): VerificacionTelefonoRepository
@@ -89,4 +97,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindDatosInicialesRepository(impl: DatosInicialesRepositoryImpl): DatosInicialesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDashboardRepository(impl: DashboardRepositoryImpl): DashboardRepository
 }

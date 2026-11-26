@@ -54,6 +54,9 @@
     <string name="registro_contrasena_valida">Contraseña válida</string>
     <string name="registro_no_coinciden">Las contraseñas no coinciden.</string>
     <string name="registro_crear_cuenta">Crear cuenta</string>
+    <string name="registro_acepta_privacidad">Al crear tu cuenta aceptas la %1$s.</string>
+    <string name="politica_privacidad">política de privacidad</string>
+    <string name="url_politica_privacidad" translatable="false">https://sanmarket-food.web.app/privacidad</string>
 
     <!-- Verificación de correo -->
     <string name="verificar_titulo">Confirma tu correo</string>
@@ -163,6 +166,49 @@
 
     <!-- Tu negocio (O6). Los indicadores y gráficos llegan con HU13. -->
     <string name="negocio_titulo">Tu negocio</string>
+    <string name="negocio_periodo_semana">Semana</string>
+    <string name="negocio_periodo_mes">Mes</string>
+    <string name="negocio_pedidos">Pedidos</string>
+    <string name="negocio_ventas">Ventas</string>
+    <string name="negocio_reservas">Reservas</string>
+    <string name="negocio_sube">+%1$d</string>
+    <string name="negocio_baja">−%1$d</string>
+    <string name="negocio_vs_anterior">%1$s vs. anterior</string>
+    <string name="negocio_porcentaje">%1$s %%</string>
+    <string name="negocio_sin_cambios">Sin cambios</string>
+    <string name="negocio_pedidos_por_dia">Pedidos por día</string>
+    <string name="negocio_pedidos_por_semana">Pedidos por semana</string>
+    <string name="negocio_sin_pedidos">Aún no tienes pedidos entregados en este periodo.</string>
+    <string name="negocio_grafico_descripcion">Pedidos: %1$s</string>
+    <string name="negocio_semana_corta">S%1$d</string>
+    <string-array name="negocio_iniciales_dias">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string name="negocio_error_cifras">No pudimos cargar tus cifras.</string>
+    <string name="negocio_platos_mas_pedidos">Platos más pedidos</string>
+    <string name="negocio_sin_platos">Todavía no hay platos pedidos en este periodo.</string>
+    <string name="negocio_puesto">%1$d.</string>
+    <string name="negocio_calificacion_titulo">Calificación promedio</string>
+    <string name="negocio_calificacion_valor">%1$s ★</string>
+    <plurals name="negocio_calificacion_cambio">
+        <item quantity="one">%1$s ★ · %2$s en %3$d semana</item>
+        <item quantity="other">%1$s ★ · %2$s en %3$d semanas</item>
+    </plurals>
+    <string name="negocio_sube_decimal">+%1$s</string>
+    <string name="negocio_baja_decimal">−%1$s</string>
+    <plurals name="negocio_hace_semanas">
+        <item quantity="one">hace %d sem.</item>
+        <item quantity="other">hace %d sem.</item>
+    </plurals>
+    <string name="negocio_hoy">hoy</string>
+    <string name="negocio_sin_resenas">Aún no tienes reseñas.</string>
+    <string name="negocio_calificacion_descripcion">Calificación por semana: %1$s</string>
     <string name="negocio_tu_local">Tu local</string>
     <string name="negocio_perfil">Perfil del local</string>
     <string name="negocio_perfil_ayuda">Nombre, fotos, dirección y teléfono</string>
@@ -170,6 +216,14 @@
     <string name="negocio_horario_ayuda">Días de atención y cupo por franja</string>
     <string name="negocio_cerrar_sesion">Cerrar sesión</string>
     <string name="negocio_cerrar_sesion_ayuda">Podrás volver a entrar con tu correo</string>
+    <string name="negocio_eliminar_cuenta">Eliminar cuenta</string>
+    <string name="negocio_eliminar_cuenta_ayuda">Borra tu local y tu acceso para siempre</string>
+    <string name="negocio_eliminar_titulo">¿Eliminar tu cuenta?</string>
+    <string name="negocio_eliminar_texto">Se borrarán tu local, tu carta, tus menús, tus fotos y tu acceso. Los pedidos y reservas que tengas en curso se rechazarán y avisaremos a cada comensal. No se puede deshacer.</string>
+    <string name="negocio_eliminar_confirmar">Eliminar</string>
+    <string name="negocio_eliminar_eliminando">Eliminando…</string>
+    <string name="negocio_eliminar_cancelar">Cancelar</string>
+    <string name="negocio_eliminar_error">No se pudo eliminar la cuenta. Inténtalo de nuevo.</string>
 
     <!-- Panel del local: barra inferior -->
     <string name="panel_pedidos">Pedidos</string>
@@ -298,6 +352,36 @@
     <string name="camara_paso_listo">Listo para revisar</string>
     <string name="camara_revisar">Revisar resultado</string>
 
+    <!-- Cámara de la carta (M9, HU04): la misma cámara, con las pestañas Carta / Pizarra del menú -->
+    <string name="camara_que_fotografiar">Qué vas a fotografiar</string>
+    <string name="camara_modo_carta">Carta</string>
+    <string name="camara_modo_pizarra">Pizarra del menú</string>
+    <string name="camara_consejo_carta">Encuadra toda la carta, con buena luz y sin reflejos.</string>
+    <string name="camara_leyendo_carta">Leyendo tu carta…</string>
+    <string name="camara_paso_ordenar">Ordenando platos, precios y categorías</string>
+    <plurals name="camara_leida_carta">
+        <item quantity="one">Encontramos %d plato</item>
+        <item quantity="other">Encontramos %d platos</item>
+    </plurals>
+
+    <!-- Revisar la carta leída por la IA (M10, HU04) -->
+    <string name="revision_titulo">Revisa lo que leímos</string>
+    <string name="revision_otra_foto">Tomar otra foto</string>
+    <string name="revision_aviso_inicio">Encontramos</string>
+    <string name="revision_aviso_resto">en %1$s. Corrige lo marcado y desmarca lo que no quieras agregar. Nada se publica hasta que confirmes.</string>
+    <string name="revision_nombre">Nombre del plato</string>
+    <string name="revision_precio">Precio</string>
+    <string name="revision_marcar">Agregar %1$s</string>
+    <string name="revision_nombre_dudoso">No se leyó bien el nombre</string>
+    <string name="revision_precio_dudoso">No se leyó bien el precio</string>
+    <string name="revision_invalido">Falta el nombre o el precio no es válido</string>
+    <plurals name="revision_agregar">
+        <item quantity="one">Agregar %d plato a la carta</item>
+        <item quantity="other">Agregar %d platos a la carta</item>
+    </plurals>
+    <string name="revision_nota">Podrás agregar fotos y descripciones después, plato por plato.</string>
+    <string name="revision_sin_lectura">No hay una carta leída para revisar. Toma una foto de tu carta.</string>
+
     <!-- Disponible o agotado (SCRUM-70): en la carta, en el plato y en las opciones del menú de hoy -->
     <string name="disponible">Disponible</string>
     <string name="agotado">Agotado</string>
@@ -319,9 +403,9 @@
         <item quantity="other">%d categorías</item>
     </plurals>
     <string name="carta_agregar_plato">Agregar plato</string>
+    <string name="carta_escanear">Escanear carta</string>
     <string name="carta_vacia_titulo">Tu carta está vacía</string>
-    <!-- Con HU04 vuelve al texto del prototipo, que ofrece también la foto de la carta con IA. -->
-    <string name="carta_vacia_texto">Agrega tus platos uno por uno.</string>
+    <string name="carta_vacia_texto">Toma una foto de tu carta impresa y la IA la transcribe por ti, o agrega los platos uno por uno.</string>
 
     <!-- Alta de plato (M8, HU03) -->
     <string name="plato_nuevo_titulo">Nuevo plato</string>
@@ -362,6 +446,8 @@
     <string name="error_datos_menu">Falta el precio, una entrada o un segundo.</string>
     <string name="error_menu_ya_publicado">El menú de hoy ya está publicado.</string>
     <string name="error_pizarra_sin_menu">No encontramos un menú en la foto. Toma otra con toda la pizarra a la vista.</string>
+    <string name="error_carta_sin_platos">No encontramos platos en la foto. Toma otra con toda la carta a la vista.</string>
+    <string name="error_platos_leidos">Revisa los platos marcados en rojo.</string>
 
     <!-- Cabecera de Pedidos (O1) con la pausa (SCRUM-66). El resto de O1 llega con HU09. -->
     <string name="pedidos_titulo">Pedidos</string>
