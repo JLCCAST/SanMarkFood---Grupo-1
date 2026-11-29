@@ -91,6 +91,9 @@ fun ComensalNavGraph(viewModel: SesionViewModel = hiltViewModel()) {
                 onAbrirPedido = { pedidoId ->
                     navController.navigate(SeguimientoPedido(pedidoId)) { launchSingleTop = true }
                 },
+                onIrAlCarrito = {
+                    navController.navigate(TuPedido) { launchSingleTop = true }
+                },
                 onLogout = viewModel::cerrarSesion,
             )
         }
