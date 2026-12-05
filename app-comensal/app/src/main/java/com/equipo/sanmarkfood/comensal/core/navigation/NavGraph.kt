@@ -26,6 +26,7 @@ import com.equipo.sanmarkfood.comensal.presentation.pedidos.TuPedidoScreen
 import com.equipo.sanmarkfood.comensal.presentation.reservas.DetalleReservaScreen
 import com.equipo.sanmarkfood.comensal.presentation.reservas.ModificarReservaScreen
 import com.equipo.sanmarkfood.comensal.presentation.reservas.ReservarMesaScreen
+import com.equipo.sanmarkfood.comensal.presentation.chatbot.ChatbotScreen
 
 private const val RESTAURANTE_A_ENFOCAR = "restauranteAEnfocar"
 private const val ABRIR_RESERVAS = "abrirReservas"
@@ -108,9 +109,20 @@ fun ComensalNavGraph(viewModel: SesionViewModel = hiltViewModel()) {
                 },
                 onVerPedido = { navController.navigate(TuPedido) { launchSingleTop = true } },
                 onReservar = { id -> navController.navigate(ReservarMesa(id)) { launchSingleTop = true } },
+                onPreguntar = { id ->
+                    navController.navigate(Chatbot(id)) { launchSingleTop = true }
+                },
                 viewModel = hiltViewModel(panel),
             )
         }
+
+        composable<Chatbot> { entrada ->
+            ChatbotScreen(
+                restauranteId = entrada.toRoute<Chatbot>().restauranteId,
+                onVolver = { navController.navigateUp() },
+            )
+        }
+
         composable<TuPedido> {
             TuPedidoScreen(
                 onVolver = { navController.navigateUp() },
@@ -196,16 +208,24 @@ private fun destinoDe(sesion: EstadoSesion): Any = when (sesion) {
 }
 
 private fun NavDestination.correspondeA(sesion: EstadoSesion): Boolean = when (sesion) {
-    EstadoSesion.SinSesion -> hasRoute<InicioSesion>() || hasRoute<Registro>()
-    is EstadoSesion.PorVerificar -> hasRoute<VerificarCorreo>()
-    EstadoSesion.Invitado -> hasRoute<Invitado>()
-    EstadoSesion.Autenticado -> hasRoute<PanelComensal>() ||
-            hasRoute<DetalleRestaurante>() ||
-            hasRoute<TuPedido>() ||
-            hasRoute<ReservarMesa>() ||
-            hasRoute<DetalleReserva>() ||
-            hasRoute<ModificarReserva>() ||
-            hasRoute<SeguimientoPedido>()
+    EstadoSesion.SinSesion ->
+        hasRoute<InicioSesion>() || hasRoute<Registro>()
+
+    is EstadoSesion.PorVerificar ->
+        hasRoute<VerificarCorreo>()
+
+    EstadoSesion.Invitado ->
+        hasRoute<Invitado>()
+
+    EstadoSesion.Autenticado ->
+        hasRoute<PanelComensal>() ||
+                hasRoute<DetalleRestaurante>() ||
+                hasRoute<Chatbot>() ||
+                hasRoute<TuPedido>() ||
+                hasRoute<ReservarMesa>() ||
+                hasRoute<DetalleReserva>() ||
+                hasRoute<ModificarReserva>() ||
+                hasRoute<SeguimientoPedido>()
 }
 
 private fun NavController.navegarLimpiando(ruta: Any) {

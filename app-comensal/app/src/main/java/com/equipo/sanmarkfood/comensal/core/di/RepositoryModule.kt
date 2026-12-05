@@ -31,6 +31,8 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import com.equipo.sanmarkfood.comensal.data.ia.chatbot.AsistenteGemini
+import com.equipo.sanmarkfood.comensal.domain.repository.AsistenteRepository
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -87,4 +89,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindRecordatoriosRepository(impl: RecordatoriosRepositoryImpl): RecordatoriosRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAsistenteRepository(
+        impl: AsistenteGemini
+    ): AsistenteRepository
 }

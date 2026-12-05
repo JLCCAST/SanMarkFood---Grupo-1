@@ -90,6 +90,7 @@ fun DetalleRestauranteScreen(
     onVerEnMapa: (String) -> Unit,
     onVerPedido: () -> Unit,
     onReservar: (String) -> Unit,
+    onPreguntar: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DescubrimientoViewModel = hiltViewModel(),
     cartaViewModel: CartaViewModel = hiltViewModel()
@@ -116,6 +117,7 @@ fun DetalleRestauranteScreen(
         onVerEnMapa = { onVerEnMapa(restauranteId) },
         onVerPedido = onVerPedido,
         onReservar = { onReservar(restauranteId) },
+        onPreguntar = { onPreguntar(restauranteId) },
         carta = carta,
         onAgregarPlato = { cartaViewModel.agregar(it, restaurante.nombre) },
         onCambiarCantidad = cartaViewModel::cambiarCantidad,
@@ -143,6 +145,7 @@ private fun DetalleRestauranteContent(
     onVerEnMapa: () -> Unit,
     onVerPedido: () -> Unit,
     onReservar: () -> Unit,
+    onPreguntar: () -> Unit,
     carta: CartaUiState,
     onAgregarPlato: (Plato) -> Unit,
     onCambiarCantidad: (String, Int) -> Unit,
@@ -392,7 +395,7 @@ private fun DetalleRestauranteContent(
                     )
                 }
                 OutlinedButton(
-                    onClick = { },
+                    onClick = onPreguntar,
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(imageVector = Icons.AutoMirrored.Filled.Send, contentDescription = null)

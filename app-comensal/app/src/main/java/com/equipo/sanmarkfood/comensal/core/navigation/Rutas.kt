@@ -18,6 +18,7 @@ data object Invitado
 data object PanelComensal
 
 @Serializable
+
 data class DetalleRestaurante(val restauranteId: String)
 
 @Serializable
@@ -34,3 +35,6 @@ data class DetalleReserva(val reservaId: String)
 
 @Serializable
 data class ModificarReserva(val reservaId: String)
+
+@Serializable
+data class Chatbot(val restauranteId: String)
