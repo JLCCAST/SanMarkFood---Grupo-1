@@ -309,6 +309,18 @@
     <string name="resenas_vacio_sin_responder">Respondiste todas tus reseñas.</string>
     <string name="resenas_vacio_negativas">No tienes reseñas negativas.</string>
     <string name="resenas_sin_conexion">Sin conexión. Las reseñas nuevas aparecerán cuando vuelvas a tener internet.</string>
+    <string name="resenas_responder">Responder</string>
+    <string name="resenas_hoja_titulo">Responder a %1$s</string>
+    <string name="resenas_cita">«%1$s»</string>
+    <string name="resenas_tu_respuesta_publica">Tu respuesta pública</string>
+    <string name="resenas_respuesta_ejemplo">Agradece, explica qué pasó o qué vas a mejorar</string>
+    <string name="resenas_respuesta_ayuda">Todos la verán debajo de la reseña y le avisaremos a %1$s.</string>
+    <string name="resenas_cancelar">Cancelar</string>
+    <string name="resenas_publicar">Publicar respuesta</string>
+    <string name="resenas_aviso_publicada">Respuesta publicada. Le avisamos a %1$s.</string>
+    <string name="resenas_ok">OK</string>
+    <string name="error_respuesta_invalida">Escribe una respuesta de hasta 500 caracteres.</string>
+    <string name="error_resena_no_encontrada">Esta reseña ya no existe.</string>
 
     <!-- Menú: cabecera con «Menú de hoy» y «Carta» (M1 y M7, HU03) -->
     <string name="menu_titulo">Menú</string>

@@ -1,6 +1,7 @@
 package com.equipo.sanmarkfood.restaurante.presentation.resenas
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -19,15 +20,30 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,6 +55,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -54,6 +72,7 @@ import com.equipo.sanmarkfood.restaurante.domain.model.resenas.SentimientoResena
 import com.equipo.sanmarkfood.restaurante.domain.model.resenas.VotoPlato
 import com.equipo.sanmarkfood.restaurante.presentation.admin.fechaCorta
 import com.equipo.sanmarkfood.restaurante.presentation.auth.BotonPrincipal
+import com.equipo.sanmarkfood.restaurante.presentation.auth.CampoFormulario
 import com.equipo.sanmarkfood.restaurante.ui.theme.ApprestauranteTheme
 import com.equipo.sanmarkfood.restaurante.ui.theme.extendedColors
 import java.util.Date
@@ -71,6 +90,11 @@ fun ResenasScreen(
         uiState = uiState,
         onElegirFiltro = viewModel::onElegirFiltro,
         onReintentar = viewModel::onReintentar,
+        onResponder = viewModel::onResponder,
+        onCambiarRespuesta = viewModel::onCambiarRespuesta,
+        onCerrarHoja = viewModel::onCerrarHoja,
+        onPublicarRespuesta = viewModel::onPublicarRespuesta,
+        onAvisoMostrado = viewModel::onAvisoMostrado,
         modifier = modifier,
     )
 }
@@ -80,9 +104,51 @@ private fun ResenasContenido(
     uiState: ResenasUiState,
     onElegirFiltro: (FiltroResenas) -> Unit,
     onReintentar: () -> Unit,
+    onResponder: (Resena) -> Unit,
+    onCambiarRespuesta: (String) -> Unit,
+    onCerrarHoja: () -> Unit,
+    onPublicarRespuesta: () -> Unit,
+    onAvisoMostrado: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
+    val avisos = remember { SnackbarHostState() }
+    val aviso = uiState.aviso
+    val textoAviso = aviso?.let { textoDelAviso(it) }
+    val ok = stringResource(R.string.resenas_ok)
+    LaunchedEffect(aviso) {
+        if (textoAviso != null) {
+            avisos.showSnackbar(textoAviso, actionLabel = ok, duration = SnackbarDuration.Long)
+            onAvisoMostrado()
+        }
+    }
+
+    Box(modifier = modifier) {
+        ListaConCabecera(
+            uiState = uiState,
+            onElegirFiltro = onElegirFiltro,
+            onReintentar = onReintentar,
+            onResponder = onResponder,
+        )
+        SnackbarHost(hostState = avisos, modifier = Modifier.align(Alignment.BottomCenter))
+    }
+    uiState.hojaResponder?.let { hoja ->
+        HojaResponderResena(
+            hoja = hoja,
+            onCambiarRespuesta = onCambiarRespuesta,
+            onCerrar = onCerrarHoja,
+            onPublicar = onPublicarRespuesta,
+        )
+    }
+}
+
+@Composable
+private fun ListaConCabecera(
+    uiState: ResenasUiState,
+    onElegirFiltro: (FiltroResenas) -> Unit,
+    onReintentar: () -> Unit,
+    onResponder: (Resena) -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxSize()) {
         Text(
             text = stringResource(R.string.resenas_titulo),
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
@@ -102,7 +168,7 @@ private fun ResenasContenido(
             uiState.cargando -> Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-            else -> ListaResenas(uiState = uiState, modifier = Modifier.weight(1f))
+            else -> ListaResenas(uiState = uiState, onResponder = onResponder, modifier = Modifier.weight(1f))
         }
     }
 }
@@ -185,7 +251,7 @@ private fun FiltrosResenas(
 }
 
 @Composable
-private fun ListaResenas(uiState: ResenasUiState, modifier: Modifier = Modifier) {
+private fun ListaResenas(uiState: ResenasUiState, onResponder: (Resena) -> Unit, modifier: Modifier = Modifier) {
     val visibles = uiState.visibles
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
@@ -199,13 +265,13 @@ private fun ListaResenas(uiState: ResenasUiState, modifier: Modifier = Modifier)
         }
         itemsIndexed(visibles, key = { _, resena -> resena.id }) { indice, resena ->
             if (indice > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            TarjetaResena(resena = resena)
+            TarjetaResena(resena = resena, onResponder = { onResponder(resena) })
         }
     }
 }
 
 @Composable
-private fun TarjetaResena(resena: Resena) {
+private fun TarjetaResena(resena: Resena, onResponder: () -> Unit) {
     val nombre = resena.comensalNombre.ifBlank { stringResource(R.string.resenas_comensal) }
     Column(
         modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp),
@@ -233,8 +299,110 @@ private fun TarjetaResena(resena: Resena) {
                 resena.platos.forEach { voto -> ChipPlato(voto = voto) }
             }
         }
-        resena.respuesta?.let { BloqueRespuesta(respuesta = it) }
+        val respuesta = resena.respuesta
+        if (respuesta != null) {
+            BloqueRespuesta(respuesta = respuesta)
+        } else {
+            OutlinedButton(
+                onClick = onResponder,
+                modifier = Modifier.height(40.dp),
+                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+            ) {
+                Text(text = stringResource(R.string.resenas_responder), style = MaterialTheme.typography.labelLarge)
+            }
+        }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HojaResponderResena(
+    hoja: HojaResponder,
+    onCambiarRespuesta: (String) -> Unit,
+    onCerrar: () -> Unit,
+    onPublicar: () -> Unit,
+) {
+    val nombre = hoja.resena.comensalNombre.ifBlank { stringResource(R.string.resenas_comensal) }
+    ModalBottomSheet(
+        onDismissRequest = onCerrar,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        dragHandle = { BottomSheetDefaults.DragHandle(color = MaterialTheme.colorScheme.outline) },
+    ) {
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.resenas_hoja_titulo, nombre),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            hoja.resena.comentario?.let { comentario ->
+                Text(
+                    text = stringResource(R.string.resenas_cita, comentario),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            CampoFormulario(
+                etiqueta = stringResource(R.string.resenas_tu_respuesta_publica),
+                valor = hoja.texto,
+                onValorChange = onCambiarRespuesta,
+                tipoTeclado = KeyboardType.Text,
+                capitalizacion = KeyboardCapitalization.Sentences,
+                ejemplo = stringResource(R.string.resenas_respuesta_ejemplo),
+                mensaje = stringResource(R.string.resenas_respuesta_ayuda, nombre),
+                minLineas = 4,
+            )
+            hoja.error?.let {
+                Text(
+                    text = stringResource(it.mensaje()),
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Row(
+                modifier = Modifier.padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                TextButton(onClick = onCerrar, enabled = !hoja.enviando, modifier = Modifier.height(48.dp)) {
+                    Text(text = stringResource(R.string.resenas_cancelar), style = MaterialTheme.typography.labelLarge)
+                }
+                Button(
+                    onClick = onPublicar,
+                    enabled = hoja.completa && !hoja.enviando,
+                    modifier = Modifier.weight(1f).height(48.dp),
+                ) {
+                    if (hoja.enviando) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(22.dp),
+                            color = LocalContentColor.current,
+                            strokeWidth = 2.dp,
+                        )
+                    } else {
+                        Text(text = stringResource(R.string.resenas_publicar), style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun textoDelAviso(aviso: AvisoResenas): String = when (aviso) {
+    is AvisoResenas.Publicada -> stringResource(
+        R.string.resenas_aviso_publicada,
+        aviso.comensal.ifBlank { stringResource(R.string.resenas_comensal) },
+    )
 }
 
 @Composable
@@ -431,7 +599,9 @@ private fun textoVacio(filtro: FiltroResenas): Int = when (filtro) {
 @StringRes
 internal fun ErrorResenas.mensaje(): Int = when (this) {
     ErrorResenas.SinConexion -> R.string.error_sin_conexion
-    else -> R.string.error_desconocido
+    ErrorResenas.RespuestaInvalida -> R.string.error_respuesta_invalida
+    ErrorResenas.NoEncontrada -> R.string.error_resena_no_encontrada
+    ErrorResenas.Desconocido -> R.string.error_desconocido
 }
 
 private fun conUnDecimal(valor: Double): String = "%.1f".format(Locale.forLanguageTag("es-PE"), valor)
@@ -470,6 +640,11 @@ private fun ResenasPreview() {
             ),
             onElegirFiltro = {},
             onReintentar = {},
+            onResponder = {},
+            onCambiarRespuesta = {},
+            onCerrarHoja = {},
+            onPublicarRespuesta = {},
+            onAvisoMostrado = {},
         )
     }
 }
