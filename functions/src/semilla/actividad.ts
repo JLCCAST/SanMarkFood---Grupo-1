@@ -39,6 +39,8 @@ const DIRECCION_DE_ENTREGA = {
 
 const MINUTOS_POR_DIA = 1_440;
 
+const LOCALES_CON_REPORTES = 2;
+
 const RESENAS = [
   { estrellas: 5, comentario: "Todo muy rico y llegó a tiempo.", gusto: true },
   { estrellas: 4, comentario: "Buena porción, el postre podría mejorar.", gusto: true },
@@ -54,6 +56,14 @@ const RESENAS_ANTERIORES = [
 
 function haceMinutos(minutos: number): Timestamp {
   return Timestamp.fromMillis(Date.now() - minutos * 60_000);
+}
+
+function denunciantesDe(indiceLocal: number, estrellas: number, autorUid: string): string[] {
+  if (indiceLocal >= LOCALES_CON_REPORTES || estrellas > 2) return [];
+  return COMENSALES_DE_PRUEBA
+    .filter((comensal) => comensal.uid !== autorUid)
+    .slice(0, LOCALES_CON_REPORTES - indiceLocal)
+    .map((comensal) => comensal.uid);
 }
 
 function codigoRecojo(): string {
@@ -176,15 +186,31 @@ export async function cargarActividadDePrueba(cartas: CartaCargada[]): Promise<A
         const platos = Object.fromEntries(
           pedido.items.filter((item) => item.platoId !== undefined).map((item) => [item.platoId, pedido.resena?.gusto]),
         );
-        lote.set(localRef.collection("resenas").doc(ref.id), {
+        const resenaRef = localRef.collection("resenas").doc(ref.id);
+        const denunciantes = denunciantesDe(indiceLocal, pedido.resena.estrellas, comensal.uid);
+        const reportadaEn = haceMinutos(pedido.minutos - 120);
+        lote.set(resenaRef, {
           comensalUid: comensal.uid,
           comensalNombre: comensal.nombre,
           estrellas: pedido.resena.estrellas,
           comentario: pedido.resena.comentario,
           platos,
+          ...(denunciantes.length > 0
+            ? {
+                moderacion: {
+                  estado: "pendiente",
+                  reportes: denunciantes.length,
+                  motivos: { falso: denunciantes.length },
+                  restauranteNombre: local.nombre,
+                  ultimoReporteEn: reportadaEn,
+                },
+              }
+            : {}),
           semilla: true,
           creadoEn: haceMinutos(pedido.minutos - 60),
         });
+        denunciantes.forEach((uid) =>
+          lote.set(resenaRef.collection("reportes").doc(uid), { motivo: "falso", semilla: true, creadoEn: reportadaEn }));
         estrellas.push(pedido.resena.estrellas);
       }
     });
