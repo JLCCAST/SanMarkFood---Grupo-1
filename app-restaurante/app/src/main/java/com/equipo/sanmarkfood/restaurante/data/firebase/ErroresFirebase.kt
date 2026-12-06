@@ -6,6 +6,7 @@ import com.equipo.sanmarkfood.restaurante.domain.model.gestion_restaurante.Campo
 import com.equipo.sanmarkfood.restaurante.domain.model.gestion_restaurante.ErrorRestaurante
 import com.equipo.sanmarkfood.restaurante.domain.model.menu.ErrorMenu
 import com.equipo.sanmarkfood.restaurante.domain.model.pedidos.ErrorPedidos
+import com.equipo.sanmarkfood.restaurante.domain.model.resenas.ErrorResenas
 import com.equipo.sanmarkfood.restaurante.domain.model.reservas.ErrorReservas
 import com.google.firebase.FirebaseException
 import com.google.firebase.FirebaseNetworkException
@@ -97,6 +98,12 @@ internal fun FirebaseException.aErrorReservas(): ErrorReservas = when {
     this is FirebaseNetworkException -> ErrorReservas.SinConexion
     this is FirebaseFirestoreException && code == FirebaseFirestoreException.Code.UNAVAILABLE -> ErrorReservas.SinConexion
     else -> ErrorReservas.Desconocido
+}
+
+internal fun FirebaseException.aErrorResenas(): ErrorResenas = when {
+    this is FirebaseNetworkException -> ErrorResenas.SinConexion
+    this is FirebaseFirestoreException && code == FirebaseFirestoreException.Code.UNAVAILABLE -> ErrorResenas.SinConexion
+    else -> ErrorResenas.Desconocido
 }
 
 internal suspend fun <T> llamarFirebaseAdmin(llamada: suspend () -> T): T =

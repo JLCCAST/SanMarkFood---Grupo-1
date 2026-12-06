@@ -9,6 +9,7 @@ import com.equipo.sanmarkfood.restaurante.data.repository.DashboardRepositoryImp
 import com.equipo.sanmarkfood.restaurante.data.repository.MetricasRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.PedidosRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.ReservasRepositoryImpl
+import com.equipo.sanmarkfood.restaurante.data.repository.ResenasRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.PizarraRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.LecturaCartaRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.RestauranteRepositoryImpl
@@ -24,6 +25,7 @@ import com.equipo.sanmarkfood.restaurante.domain.repository.DashboardRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.MetricasRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.PedidosRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.ReservasRepository
+import com.equipo.sanmarkfood.restaurante.domain.repository.ResenasRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.PizarraRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.LecturaCartaRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.RestauranteRepository
@@ -93,6 +95,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindReservasRepository(impl: ReservasRepositoryImpl): ReservasRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindResenasRepository(impl: ResenasRepositoryImpl): ResenasRepository
 
     @Binds
     @Singleton
