@@ -59,6 +59,8 @@ class CrearPedidoUseCaseTest {
 
         override fun observarPedidosRecientes(comensalUid: String): Flow<List<Pedido>> = emptyFlow()
 
+        override fun observarHistorialPedidos(comensalUid: String): Flow<List<Pedido>> = emptyFlow()
+
         override suspend fun cancelarPedido(pedidoId: String) = Unit
     }
 
