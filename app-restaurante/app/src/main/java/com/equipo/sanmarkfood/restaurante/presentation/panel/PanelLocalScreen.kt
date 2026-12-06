@@ -52,6 +52,7 @@ import com.equipo.sanmarkfood.restaurante.presentation.menu.ModoArmarMenu
 import com.equipo.sanmarkfood.restaurante.presentation.menu.SeccionMenu
 import com.equipo.sanmarkfood.restaurante.presentation.pedidos.BandejaPedidos
 import com.equipo.sanmarkfood.restaurante.presentation.pedidos.CabeceraPedidos
+import com.equipo.sanmarkfood.restaurante.presentation.resenas.ResenasScreen
 import com.equipo.sanmarkfood.restaurante.presentation.reservas.ReservasScreen
 import com.equipo.sanmarkfood.restaurante.ui.theme.ApprestauranteTheme
 
@@ -170,13 +171,15 @@ private fun PanelLocalContenido(
                     modifier = contenido,
                 )
             }
-            PestanaPanel.RESENAS -> PestanaProvisional(
-                icono = R.drawable.ic_resenas,
-                texto = stringResource(
-                    if (aprobado) R.string.provisional_resenas_aprobado else R.string.provisional_resenas_pendiente
-                ),
-                modifier = contenido,
-            )
+            PestanaPanel.RESENAS -> if (aprobado) {
+                ResenasScreen(modifier = contenido)
+            } else {
+                PestanaProvisional(
+                    icono = R.drawable.ic_resenas,
+                    texto = stringResource(R.string.provisional_resenas_pendiente),
+                    modifier = contenido,
+                )
+            }
             PestanaPanel.NEGOCIO -> NegocioScreen(
                 conIndicadores = aprobado,
                 // Rechazado, cambiar los datos es corregirlos: termina en «Guardar y reenviar a revisión» (R7).

@@ -276,7 +276,39 @@
     <string name="reservas_ok">OK</string>
     <string name="error_reserva_ya_cambio">Esta reserva ya cambió (la canceló el comensal o se rechazó sola). Revisa la lista.</string>
     <string name="provisional_resenas_pendiente">Tus comensales podrán dejarte reseñas cuando aprobemos tu local.</string>
-    <string name="provisional_resenas_aprobado">Aquí verás las reseñas de tus comensales.</string>
+
+    <!-- Reseñas (O5, HU21) -->
+    <string name="resenas_titulo">Reseñas</string>
+    <plurals name="resenas_total">
+        <item quantity="one">%d reseña</item>
+        <item quantity="other">%d reseñas</item>
+    </plurals>
+    <string name="resenas_resumen_ia">%1$s — Resumen con IA</string>
+    <string name="resenas_filtro_todas">Todas</string>
+    <string name="resenas_filtro_sin_responder">Sin responder (%1$d)</string>
+    <string name="resenas_filtro_negativas">Negativas (%1$d)</string>
+    <string name="resenas_negativa">Negativa</string>
+    <string name="resenas_negativa_motivo">Negativa · motivo detectado: %1$s</string>
+    <string name="resenas_estrellas">%1$d de 5 estrellas</string>
+    <string name="resenas_me_gusto">Le gustó %1$s</string>
+    <string name="resenas_no_me_gusto">No le gustó %1$s</string>
+    <string name="resenas_tu_respuesta">Tu respuesta</string>
+    <string name="resenas_comensal">Comensal</string>
+    <string name="resenas_hoy">hoy</string>
+    <string name="resenas_ayer">ayer</string>
+    <plurals name="resenas_hace_dias">
+        <item quantity="one">hace %d día</item>
+        <item quantity="other">hace %d días</item>
+    </plurals>
+    <plurals name="resenas_hace_semanas">
+        <item quantity="one">hace %d semana</item>
+        <item quantity="other">hace %d semanas</item>
+    </plurals>
+    <string name="resenas_vacio_titulo">Aún no tienes reseñas</string>
+    <string name="resenas_vacio_texto">Cuando tus comensales califiquen sus pedidos, sus reseñas aparecerán aquí.</string>
+    <string name="resenas_vacio_sin_responder">Respondiste todas tus reseñas.</string>
+    <string name="resenas_vacio_negativas">No tienes reseñas negativas.</string>
+    <string name="resenas_sin_conexion">Sin conexión. Las reseñas nuevas aparecerán cuando vuelvas a tener internet.</string>
 
     <!-- Menú: cabecera con «Menú de hoy» y «Carta» (M1 y M7, HU03) -->
     <string name="menu_titulo">Menú</string>
