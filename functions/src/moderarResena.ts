@@ -1,5 +1,6 @@
 import { FieldValue, getFirestore, type DocumentSnapshot } from "firebase-admin/firestore";
 import { ErrorFuncion, funcionHttps, leerOpcion, leerTexto } from "./https.js";
+import { motivoPrincipal } from "./moderacion.js";
 
 const DECISIONES = ["mantener", "eliminar"] as const;
 
@@ -20,6 +21,22 @@ export const moderarResena = funcionHttps(async ({ uid, cuerpo }) => {
     const [local, resena, pedido] = await transaccion.getAll(localRef, resenaRef, pedidoRef);
     if (!resena.exists) throw new ErrorFuncion("resena_no_encontrada", 404);
     if (resena.get("moderacion.estado") !== "pendiente") throw new ErrorFuncion("ya_moderada", 409);
+
+    const comentario = resena.get("comentario");
+    transaccion.create(db.collection("moderaciones").doc(), {
+      accion: decision === "mantener" ? "mantenida" : "eliminada",
+      restauranteId,
+      restauranteNombre: resena.get("moderacion.restauranteNombre") ?? local.get("nombre") ?? "",
+      resenaId,
+      comensalNombre: resena.get("comensalNombre") ?? "",
+      estrellas: Number(resena.get("estrellas") ?? 0),
+      ...(typeof comentario === "string" ? { comentario } : {}),
+      motivo: motivoPrincipal(resena.get("moderacion.motivos")),
+      reportes: Number(resena.get("moderacion.reportes") ?? 0),
+      administradorUid: uid,
+      administrador: administrador.get("nombre") ?? administrador.get("correo") ?? "",
+      creadoEn: FieldValue.serverTimestamp(),
+    });
 
     if (decision === "mantener") {
       transaccion.update(resenaRef, {
