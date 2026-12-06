@@ -5,4 +5,6 @@ import kotlinx.coroutines.flow.Flow
 
 interface ResenasRepository {
     fun observarResenas(): Flow<ResenasDelLocal>
+
+    suspend fun responder(pedidoId: String, respuesta: String)
 }
