@@ -12,6 +12,7 @@ export const resenas = funcionHttps(async ({ uid, cuerpo }) => {
     const pedido = (await transaccion.get(pedidoRef)).data();
     if (pedido === undefined || pedido.comensalUid !== uid) throw new ErrorFuncion("no_autorizado", 403);
     if (pedido.estado !== "entregado") throw new ErrorFuncion("estado_invalido", 409);
+    if (pedido.resenaEliminada === true) throw new ErrorFuncion("ya_calificado", 409);
 
     const localRef = db.collection("restaurantes").doc(pedido.restauranteUid);
     const resenaRef = localRef.collection("resenas").doc(pedidoId);

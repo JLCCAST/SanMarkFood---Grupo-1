@@ -147,10 +147,11 @@ fun MensajeErrorAdmin(error: ErrorAdmin, modifier: Modifier = Modifier) {
 }
 
 @StringRes
-private fun ErrorAdmin.mensaje(): Int = when (this) {
+internal fun ErrorAdmin.mensaje(): Int = when (this) {
     ErrorAdmin.SinConexion -> R.string.error_sin_conexion
     ErrorAdmin.MotivoFaltante -> R.string.error_motivo_faltante
     ErrorAdmin.DetalleObligatorio -> R.string.error_detalle_obligatorio
     ErrorAdmin.YaRevisada -> R.string.error_ya_revisada
+    ErrorAdmin.YaModerada -> R.string.error_ya_moderada
     ErrorAdmin.Desconocido -> R.string.error_desconocido
 }

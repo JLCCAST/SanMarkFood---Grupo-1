@@ -19,7 +19,16 @@ interface FuncionesApi {
 
     @POST("responderResena")
     suspend fun responderResena(@Body respuesta: RespuestaResenaDto): ResenaRespondidaDto
+
+    @POST("moderarResena")
+    suspend fun moderarResena(@Body decision: DecisionModeracionDto): ResenaModeradaDto
 }
+
+@Serializable
+data class DecisionModeracionDto(val restauranteId: String, val resenaId: String, val decision: String)
+
+@Serializable
+data class ResenaModeradaDto(val resenaId: String, val decision: String)
 
 @Serializable
 data class RespuestaResenaDto(val pedidoId: String, val respuesta: String)

@@ -7,6 +7,7 @@ import com.equipo.sanmarkfood.restaurante.data.repository.DispositivosRepository
 import com.equipo.sanmarkfood.restaurante.data.repository.MenuRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.DashboardRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.MetricasRepositoryImpl
+import com.equipo.sanmarkfood.restaurante.data.repository.ModeracionRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.PedidosRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.ReservasRepositoryImpl
 import com.equipo.sanmarkfood.restaurante.data.repository.ResenasRepositoryImpl
@@ -23,6 +24,7 @@ import com.equipo.sanmarkfood.restaurante.domain.repository.DispositivosReposito
 import com.equipo.sanmarkfood.restaurante.domain.repository.MenuRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.DashboardRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.MetricasRepository
+import com.equipo.sanmarkfood.restaurante.domain.repository.ModeracionRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.PedidosRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.ReservasRepository
 import com.equipo.sanmarkfood.restaurante.domain.repository.ResenasRepository
@@ -107,4 +109,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindDashboardRepository(impl: DashboardRepositoryImpl): DashboardRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindModeracionRepository(impl: ModeracionRepositoryImpl): ModeracionRepository
 }

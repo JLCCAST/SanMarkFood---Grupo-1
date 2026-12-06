@@ -426,7 +426,7 @@ private fun Avatar(nombre: String) {
 }
 
 @Composable
-private fun Estrellas(cantidad: Int) {
+internal fun Estrellas(cantidad: Int) {
     val descripcion = stringResource(R.string.resenas_estrellas, cantidad)
     Text(
         text = "★".repeat(cantidad) + "☆".repeat(5 - cantidad),

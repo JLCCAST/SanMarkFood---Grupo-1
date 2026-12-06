@@ -696,7 +696,6 @@
     <string name="admin_solicitudes">Solicitudes</string>
     <string name="admin_reportes">Reportes</string>
     <string name="admin_metricas">Métricas</string>
-    <string name="admin_reportes_provisional">Aquí verás las reseñas que reportan los comensales.</string>
     <string name="admin_datos">Datos</string>
     <string name="datos_titulo">Datos iniciales</string>
     <string name="datos_subtitulo">Carga locales, cartas, pedidos y reservas de prueba para probar la plataforma.</string>
@@ -742,6 +741,40 @@
         <item quantity="other">%d reenviados</item>
     </plurals>
 
+    <string name="moderacion_titulo">Reseñas reportadas</string>
+    <string name="moderacion_subtitulo">Elimina solo las abusivas o falsas. Cada acción queda registrada.</string>
+    <string name="moderacion_autor_local">%1$s → %2$s</string>
+    <string name="moderacion_comensal">Comensal</string>
+    <string name="moderacion_local">Local</string>
+    <string name="moderacion_sin_comentario">Sin comentario: solo calificó con estrellas.</string>
+    <plurals name="moderacion_reportes">
+        <item quantity="one">%d reporte</item>
+        <item quantity="other">%d reportes</item>
+    </plurals>
+    <string name="moderacion_motivo_ofensivo">Ofensiva o abusiva</string>
+    <string name="moderacion_motivo_falso">Falsa</string>
+    <string name="moderacion_motivo_spam">Spam o publicidad</string>
+    <string name="moderacion_motivo_otro">Otro motivo</string>
+    <string name="moderacion_vacio_titulo">No hay reseñas por revisar</string>
+    <string name="moderacion_vacio_texto">Cuando un comensal reporte una reseña, aparecerá aquí.</string>
+    <string name="moderacion_mantener">Mantener</string>
+    <string name="moderacion_eliminar">Eliminar reseña</string>
+    <string name="moderacion_eliminar_titulo">¿Eliminar la reseña de %1$s?</string>
+    <string name="moderacion_eliminar_texto">Dejará de verse y no contará en la calificación del local. Quedará registrado con tu usuario, la fecha y el motivo.</string>
+    <string name="moderacion_eliminar_confirmar">Eliminar</string>
+    <string name="moderacion_volver">Volver</string>
+    <string name="moderacion_mantenida">Se mantuvo la reseña de %1$s.</string>
+    <string name="moderacion_eliminada">Se eliminó la reseña de %1$s.</string>
+    <string name="moderacion_ok">OK</string>
+    <string name="moderacion_por_revisar">Por revisar</string>
+    <string name="moderacion_por_revisar_cantidad">Por revisar (%1$d)</string>
+    <string name="moderacion_historial">Historial</string>
+    <string name="moderacion_historial_eliminada">Reseña eliminada</string>
+    <string name="moderacion_historial_mantenida">Reseña mantenida</string>
+    <string name="moderacion_historial_por">por %1$s</string>
+    <string name="moderacion_historial_vacio_titulo">Todavía no hay acciones</string>
+    <string name="moderacion_historial_vacio_texto">Cada reseña que mantengas o elimines quedará registrada aquí, con la fecha y quién lo hizo.</string>
+
     <string name="solicitudes_titulo">Solicitudes de locales</string>
     <string name="solicitudes_subtitulo">Aprueba solo negocios reales. Un local aprobado aparece en el mapa de inmediato.</string>
     <string name="solicitudes_vacio_titulo">No hay solicitudes pendientes</string>
@@ -778,6 +811,7 @@
     <string name="error_motivo_faltante">Elige al menos un motivo del rechazo.</string>
     <string name="error_detalle_obligatorio">Si marcas «Otro», explica el motivo para que el local sepa qué corregir.</string>
     <string name="error_ya_revisada">Esta solicitud ya fue revisada. Vuelve a la lista para ver su estado.</string>
+    <string name="error_ya_moderada">Esta reseña ya fue revisada por otro administrador.</string>
 
     <string name="revisar_titulo">Revisar solicitud</string>
     <string name="revisar_categoria_cuenta">%1$s · cuenta %2$s</string>
