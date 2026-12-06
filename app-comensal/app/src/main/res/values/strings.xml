@@ -646,4 +646,37 @@
     <string name="modificar_nueva">Nueva</string>
     <string name="modificar_hecho_texto">Te avisaremos cuando el restaurante responda. Si no responde hasta 60 min antes, se rechaza sola.</string>
     <string name="modificar_volver_actividad">Volver a Actividad</string>
+
+    <!-- Historial de pedidos y repetir pedido -->
+    <string name="historial_pedidos_vacio_titulo">Aún no tienes pedidos</string>
+    <string name="historial_pedidos_vacio_mensaje">Cuando realices tu primer pedido en un local, aparecerá aquí para que puedas consultarlo o repetirlo.</string>
+    <string name="historial_pedidos_en_curso_titulo">Pedido en curso</string>
+    <string name="historial_pedidos_pasados_titulo">Pedidos anteriores</string>
+    <string name="historial_pedido_numero">Pedido #%1$s</string>
+    <string name="historial_pedido_items_resumen">%1$d productos · %2$s</string>
+    <string name="historial_pedido_un_item">1 producto · %1$s</string>
+    <string name="historial_pedido_repetir">Repetir pedido</string>
+    <string name="historial_pedido_ver_seguimiento">Ver seguimiento</string>
+    <string name="historial_estado_entregado">Entregado</string>
+    <string name="historial_estado_rechazado">Rechazado</string>
+    <string name="historial_estado_cancelado">Cancelado</string>
+    <string name="historial_detalle_titulo">Detalle del pedido</string>
+    <string name="historial_detalle_modalidad">Modalidad</string>
+    <string name="historial_detalle_pago">Método de pago</string>
+    <string name="historial_detalle_fecha">Fecha</string>
+    <string name="historial_detalle_direccion">Dirección</string>
+    <string name="historial_detalle_productos">Productos</string>
+    <string name="historial_detalle_total">Total pagado</string>
+    <string name="historial_detalle_agotado_nota">Agotado (no se incluirá al repetir)</string>
+    <string name="historial_pago_billetera">Billetera digital</string>
+    <string name="historial_pago_tarjeta">Tarjeta</string>
+    <string name="historial_pago_efectivo">Efectivo</string>
+    <string name="historial_reemplazar_carrito_titulo">¿Reemplazar tu carrito actual?</string>
+    <string name="historial_reemplazar_carrito_mensaje">Ya tienes productos agregados en tu carrito. Si continúas, se reemplazarán por los ítems de %1$s.</string>
+    <string name="historial_reemplazar_carrito_confirmar">Reemplazar y repetir</string>
+    <string name="historial_reemplazar_carrito_cancelar">Cancelar</string>
+    <string name="historial_sin_items_titulo">No se puede repetir este pedido</string>
+    <string name="historial_sin_items_mensaje">Los platos de este pedido ya no están disponibles en la carta actual del restaurante.</string>
+    <string name="historial_entendido">Entendido</string>
+
 </resources>
