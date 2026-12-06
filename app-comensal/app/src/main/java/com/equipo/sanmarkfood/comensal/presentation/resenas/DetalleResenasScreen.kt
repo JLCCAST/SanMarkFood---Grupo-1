@@ -1,6 +1,8 @@
 
 package com.equipo.sanmarkfood.comensal.presentation.resenas
 
+import androidx.compose.ui.res.stringResource
+import com.equipo.sanmarkfood.comensal.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -60,16 +62,16 @@ fun DetalleResenasScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         TextButton(onClick = onVolver) {
-            Text("← Volver")
+            Text(stringResource(R.string.resenas_volver))
         }
 
         Text(
-            text = "Reseñas del restaurante",
+            text = stringResource(R.string.resenas_titulo),
             style = MaterialTheme.typography.headlineSmall
         )
 
         Text(
-            text = "Filtrar por calificación",
+            text = stringResource(R.string.resenas_filtrar),
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -80,21 +82,21 @@ fun DetalleResenasScreen(
             FilterChip(
                 selected = uiState.estrellasSeleccionadas == null,
                 onClick = { viewModel.filtrarPorEstrellas(null) },
-                label = { Text("Todas") }
+                label = { Text(stringResource(R.string.resenas_todas)) }
             )
 
             (1..5).forEach { estrellas ->
                 FilterChip(
                     selected = uiState.estrellasSeleccionadas == estrellas,
                     onClick = { viewModel.filtrarPorEstrellas(estrellas) },
-                    label = { Text("$estrellas ★") }
+                    label = { Text(stringResource(R.string.resenas_estrellas, estrellas)) }
                 )
             }
         }
 
         uiState.mensajeDenuncia?.let { mensaje ->
             Text(
-                text = mensaje,
+                text = stringResource(mensaje),
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.bodyMedium
             )
@@ -111,14 +113,14 @@ fun DetalleResenasScreen(
 
             uiState.error != null -> {
                 Text(
-                    text = uiState.error!!,
+                    text = stringResource(uiState.error!!),
                     color = MaterialTheme.colorScheme.error
                 )
             }
 
             uiState.resenas.isEmpty() -> {
                 Text(
-                    text = "Todavía no hay reseñas para esta selección.",
+                    text = stringResource(R.string.resenas_vacio),
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
@@ -145,7 +147,7 @@ fun DetalleResenasScreen(
                                 )
 
                                 Text(
-                                    text = "${"★".repeat(resena.estrellas.coerceIn(0, 5))} (${resena.estrellas}/5)",
+                                    text = stringResource(R.string.resenas_calificacion, "★".repeat(resena.estrellas.coerceIn(0, 5)), resena.estrellas),
                                     color = MaterialTheme.colorScheme.primary
                                 )
 
@@ -164,7 +166,7 @@ fun DetalleResenasScreen(
                                         verticalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
                                         Text(
-                                            text = "Respuesta del restaurante",
+                                            text = stringResource(R.string.resenas_respuesta_local),
                                             style = MaterialTheme.typography.labelLarge,
                                             color = MaterialTheme.colorScheme.primary
                                         )
@@ -193,7 +195,7 @@ fun DetalleResenasScreen(
                                         motivoSeleccionado = "ofensivo"
                                     }
                                 ) {
-                                    Text("Denunciar reseña")
+                                    Text(stringResource(R.string.resenas_denunciar))
                                 }
                             }
                         }
@@ -211,19 +213,19 @@ fun DetalleResenasScreen(
                 }
             },
             title = {
-                Text("Denunciar reseña")
+                Text(stringResource(R.string.resenas_denunciar))
             },
             text = {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Selecciona el motivo de la denuncia:")
+                    Text(stringResource(R.string.resenas_elige_motivo))
 
                     listOf(
-                        "ofensivo" to "Contenido ofensivo",
-                        "falso" to "Información falsa",
-                        "spam" to "Spam",
-                        "otro" to "Otro"
+                        "ofensivo" to stringResource(R.string.resenas_motivo_ofensivo),
+                        "falso" to stringResource(R.string.resenas_motivo_falso),
+                        "spam" to stringResource(R.string.resenas_motivo_spam),
+                        "otro" to stringResource(R.string.resenas_motivo_otro)
                     ).forEach { (valor, etiqueta) ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically
@@ -254,7 +256,7 @@ fun DetalleResenasScreen(
                         resenaSeleccionadaId = null
                     }
                 ) {
-                    Text("Enviar denuncia")
+                    Text(stringResource(R.string.resenas_enviar_denuncia))
                 }
             },
             dismissButton = {
@@ -264,7 +266,7 @@ fun DetalleResenasScreen(
                         resenaSeleccionadaId = null
                     }
                 ) {
-                    Text("Cancelar")
+                    Text(stringResource(R.string.resenas_cancelar))
                 }
             }
         )
