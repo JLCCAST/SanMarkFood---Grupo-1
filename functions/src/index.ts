@@ -13,3 +13,4 @@ export { resumenResenas } from "./resumenResenas.js";
 export { datosIniciales } from "./datosIniciales.js";
 export { eliminarCuenta } from "./eliminarCuenta.js";
 export { rankingPlatos } from "./rankingPlatos.js";
+export { listarResenas } from "./listarResenas.js";
