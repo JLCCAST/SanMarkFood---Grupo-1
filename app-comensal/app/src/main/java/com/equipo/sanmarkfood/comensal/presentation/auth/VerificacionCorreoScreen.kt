@@ -29,7 +29,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.equipo.sanmarkfood.comensal.R
 
@@ -61,7 +60,7 @@ fun VerificacionCorreoScreen(
                 .background(colors.secondaryContainer, RoundedCornerShape(20.dp)),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = "\u2709", fontSize = 34.sp)
+            Text(text = "\u2709", style = MaterialTheme.typography.displayMedium)
         }
 
         Text(

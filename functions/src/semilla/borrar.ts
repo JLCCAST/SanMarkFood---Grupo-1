@@ -51,8 +51,9 @@ export async function borrarDatosDePrueba(): Promise<DatosBorrados> {
     ...await documentosDe("reservas", "restauranteUid", UIDS_DE_LOCALES),
     ...await documentosDe("reservas", "comensalUid", UIDS_DE_COMENSALES),
   ]);
+  const moderaciones = await documentosDe("moderaciones", "restauranteId", UIDS_DE_LOCALES);
   await liberarFranjasDeLocalesReales(reservas);
-  await borrarEnLotes([...pedidos, ...reservas]);
+  await borrarEnLotes([...pedidos, ...reservas, ...moderaciones]);
 
   for (const uid of UIDS_DE_LOCALES) {
     await db.recursiveDelete(db.collection("restaurantes").doc(uid));

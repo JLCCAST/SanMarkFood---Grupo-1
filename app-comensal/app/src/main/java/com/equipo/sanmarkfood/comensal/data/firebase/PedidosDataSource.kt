@@ -37,4 +37,18 @@ class PedidosDataSource @Inject constructor(
             }
         awaitClose { registro.remove() }
     }
+
+    fun observarHistorialPedidos(comensalUid: String): Flow<List<Pedido>> = callbackFlow {
+        val registro = firestore.collection("pedidos")
+            .whereEqualTo("comensalUid", comensalUid)
+            .orderBy("creadoEn", Query.Direction.DESCENDING)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    close(error)
+                    return@addSnapshotListener
+                }
+                trySend(snapshot?.documents.orEmpty().mapNotNull { it.aPedido() })
+            }
+        awaitClose { registro.remove() }
+    }
 }

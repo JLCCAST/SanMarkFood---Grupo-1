@@ -54,6 +54,9 @@
     <string name="registro_contrasena_valida">Contraseña válida</string>
     <string name="registro_no_coinciden">Las contraseñas no coinciden.</string>
     <string name="registro_crear_cuenta">Crear cuenta</string>
+    <string name="registro_acepta_privacidad">Al crear tu cuenta aceptas la %1$s.</string>
+    <string name="politica_privacidad">política de privacidad</string>
+    <string name="url_politica_privacidad" translatable="false">https://sanmarket-food.web.app/privacidad</string>
 
     <!-- Verificación de correo -->
     <string name="verificar_titulo">Confirma tu correo</string>
@@ -163,6 +166,49 @@
 
     <!-- Tu negocio (O6). Los indicadores y gráficos llegan con HU13. -->
     <string name="negocio_titulo">Tu negocio</string>
+    <string name="negocio_periodo_semana">Semana</string>
+    <string name="negocio_periodo_mes">Mes</string>
+    <string name="negocio_pedidos">Pedidos</string>
+    <string name="negocio_ventas">Ventas</string>
+    <string name="negocio_reservas">Reservas</string>
+    <string name="negocio_sube">+%1$d</string>
+    <string name="negocio_baja">−%1$d</string>
+    <string name="negocio_vs_anterior">%1$s vs. anterior</string>
+    <string name="negocio_porcentaje">%1$s %%</string>
+    <string name="negocio_sin_cambios">Sin cambios</string>
+    <string name="negocio_pedidos_por_dia">Pedidos por día</string>
+    <string name="negocio_pedidos_por_semana">Pedidos por semana</string>
+    <string name="negocio_sin_pedidos">Aún no tienes pedidos entregados en este periodo.</string>
+    <string name="negocio_grafico_descripcion">Pedidos: %1$s</string>
+    <string name="negocio_semana_corta">S%1$d</string>
+    <string-array name="negocio_iniciales_dias">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string name="negocio_error_cifras">No pudimos cargar tus cifras.</string>
+    <string name="negocio_platos_mas_pedidos">Platos más pedidos</string>
+    <string name="negocio_sin_platos">Todavía no hay platos pedidos en este periodo.</string>
+    <string name="negocio_puesto">%1$d.</string>
+    <string name="negocio_calificacion_titulo">Calificación promedio</string>
+    <string name="negocio_calificacion_valor">%1$s ★</string>
+    <plurals name="negocio_calificacion_cambio">
+        <item quantity="one">%1$s ★ · %2$s en %3$d semana</item>
+        <item quantity="other">%1$s ★ · %2$s en %3$d semanas</item>
+    </plurals>
+    <string name="negocio_sube_decimal">+%1$s</string>
+    <string name="negocio_baja_decimal">−%1$s</string>
+    <plurals name="negocio_hace_semanas">
+        <item quantity="one">hace %d sem.</item>
+        <item quantity="other">hace %d sem.</item>
+    </plurals>
+    <string name="negocio_hoy">hoy</string>
+    <string name="negocio_sin_resenas">Aún no tienes reseñas.</string>
+    <string name="negocio_calificacion_descripcion">Calificación por semana: %1$s</string>
     <string name="negocio_tu_local">Tu local</string>
     <string name="negocio_perfil">Perfil del local</string>
     <string name="negocio_perfil_ayuda">Nombre, fotos, dirección y teléfono</string>
@@ -170,6 +216,14 @@
     <string name="negocio_horario_ayuda">Días de atención y cupo por franja</string>
     <string name="negocio_cerrar_sesion">Cerrar sesión</string>
     <string name="negocio_cerrar_sesion_ayuda">Podrás volver a entrar con tu correo</string>
+    <string name="negocio_eliminar_cuenta">Eliminar cuenta</string>
+    <string name="negocio_eliminar_cuenta_ayuda">Borra tu local y tu acceso para siempre</string>
+    <string name="negocio_eliminar_titulo">¿Eliminar tu cuenta?</string>
+    <string name="negocio_eliminar_texto">Se borrarán tu local, tu carta, tus menús, tus fotos y tu acceso. Los pedidos y reservas que tengas en curso se rechazarán y avisaremos a cada comensal. No se puede deshacer.</string>
+    <string name="negocio_eliminar_confirmar">Eliminar</string>
+    <string name="negocio_eliminar_eliminando">Eliminando…</string>
+    <string name="negocio_eliminar_cancelar">Cancelar</string>
+    <string name="negocio_eliminar_error">No se pudo eliminar la cuenta. Inténtalo de nuevo.</string>
 
     <!-- Panel del local: barra inferior -->
     <string name="panel_pedidos">Pedidos</string>
@@ -222,7 +276,51 @@
     <string name="reservas_ok">OK</string>
     <string name="error_reserva_ya_cambio">Esta reserva ya cambió (la canceló el comensal o se rechazó sola). Revisa la lista.</string>
     <string name="provisional_resenas_pendiente">Tus comensales podrán dejarte reseñas cuando aprobemos tu local.</string>
-    <string name="provisional_resenas_aprobado">Aquí verás las reseñas de tus comensales.</string>
+
+    <!-- Reseñas (O5, HU21) -->
+    <string name="resenas_titulo">Reseñas</string>
+    <plurals name="resenas_total">
+        <item quantity="one">%d reseña</item>
+        <item quantity="other">%d reseñas</item>
+    </plurals>
+    <string name="resenas_resumen_ia">%1$s — Resumen con IA</string>
+    <string name="resenas_filtro_todas">Todas</string>
+    <string name="resenas_filtro_sin_responder">Sin responder (%1$d)</string>
+    <string name="resenas_filtro_negativas">Negativas (%1$d)</string>
+    <string name="resenas_negativa">Negativa</string>
+    <string name="resenas_negativa_motivo">Negativa · motivo detectado: %1$s</string>
+    <string name="resenas_estrellas">%1$d de 5 estrellas</string>
+    <string name="resenas_me_gusto">Le gustó %1$s</string>
+    <string name="resenas_no_me_gusto">No le gustó %1$s</string>
+    <string name="resenas_tu_respuesta">Tu respuesta</string>
+    <string name="resenas_comensal">Comensal</string>
+    <string name="resenas_hoy">hoy</string>
+    <string name="resenas_ayer">ayer</string>
+    <plurals name="resenas_hace_dias">
+        <item quantity="one">hace %d día</item>
+        <item quantity="other">hace %d días</item>
+    </plurals>
+    <plurals name="resenas_hace_semanas">
+        <item quantity="one">hace %d semana</item>
+        <item quantity="other">hace %d semanas</item>
+    </plurals>
+    <string name="resenas_vacio_titulo">Aún no tienes reseñas</string>
+    <string name="resenas_vacio_texto">Cuando tus comensales califiquen sus pedidos, sus reseñas aparecerán aquí.</string>
+    <string name="resenas_vacio_sin_responder">Respondiste todas tus reseñas.</string>
+    <string name="resenas_vacio_negativas">No tienes reseñas negativas.</string>
+    <string name="resenas_sin_conexion">Sin conexión. Las reseñas nuevas aparecerán cuando vuelvas a tener internet.</string>
+    <string name="resenas_responder">Responder</string>
+    <string name="resenas_hoja_titulo">Responder a %1$s</string>
+    <string name="resenas_cita">«%1$s»</string>
+    <string name="resenas_tu_respuesta_publica">Tu respuesta pública</string>
+    <string name="resenas_respuesta_ejemplo">Agradece, explica qué pasó o qué vas a mejorar</string>
+    <string name="resenas_respuesta_ayuda">Todos la verán debajo de la reseña y le avisaremos a %1$s.</string>
+    <string name="resenas_cancelar">Cancelar</string>
+    <string name="resenas_publicar">Publicar respuesta</string>
+    <string name="resenas_aviso_publicada">Respuesta publicada. Le avisamos a %1$s.</string>
+    <string name="resenas_ok">OK</string>
+    <string name="error_respuesta_invalida">Escribe una respuesta de hasta 500 caracteres.</string>
+    <string name="error_resena_no_encontrada">Esta reseña ya no existe.</string>
 
     <!-- Menú: cabecera con «Menú de hoy» y «Carta» (M1 y M7, HU03) -->
     <string name="menu_titulo">Menú</string>
@@ -298,6 +396,36 @@
     <string name="camara_paso_listo">Listo para revisar</string>
     <string name="camara_revisar">Revisar resultado</string>
 
+    <!-- Cámara de la carta (M9, HU04): la misma cámara, con las pestañas Carta / Pizarra del menú -->
+    <string name="camara_que_fotografiar">Qué vas a fotografiar</string>
+    <string name="camara_modo_carta">Carta</string>
+    <string name="camara_modo_pizarra">Pizarra del menú</string>
+    <string name="camara_consejo_carta">Encuadra toda la carta, con buena luz y sin reflejos.</string>
+    <string name="camara_leyendo_carta">Leyendo tu carta…</string>
+    <string name="camara_paso_ordenar">Ordenando platos, precios y categorías</string>
+    <plurals name="camara_leida_carta">
+        <item quantity="one">Encontramos %d plato</item>
+        <item quantity="other">Encontramos %d platos</item>
+    </plurals>
+
+    <!-- Revisar la carta leída por la IA (M10, HU04) -->
+    <string name="revision_titulo">Revisa lo que leímos</string>
+    <string name="revision_otra_foto">Tomar otra foto</string>
+    <string name="revision_aviso_inicio">Encontramos</string>
+    <string name="revision_aviso_resto">en %1$s. Corrige lo marcado y desmarca lo que no quieras agregar. Nada se publica hasta que confirmes.</string>
+    <string name="revision_nombre">Nombre del plato</string>
+    <string name="revision_precio">Precio</string>
+    <string name="revision_marcar">Agregar %1$s</string>
+    <string name="revision_nombre_dudoso">No se leyó bien el nombre</string>
+    <string name="revision_precio_dudoso">No se leyó bien el precio</string>
+    <string name="revision_invalido">Falta el nombre o el precio no es válido</string>
+    <plurals name="revision_agregar">
+        <item quantity="one">Agregar %d plato a la carta</item>
+        <item quantity="other">Agregar %d platos a la carta</item>
+    </plurals>
+    <string name="revision_nota">Podrás agregar fotos y descripciones después, plato por plato.</string>
+    <string name="revision_sin_lectura">No hay una carta leída para revisar. Toma una foto de tu carta.</string>
+
     <!-- Disponible o agotado (SCRUM-70): en la carta, en el plato y en las opciones del menú de hoy -->
     <string name="disponible">Disponible</string>
     <string name="agotado">Agotado</string>
@@ -319,9 +447,9 @@
         <item quantity="other">%d categorías</item>
     </plurals>
     <string name="carta_agregar_plato">Agregar plato</string>
+    <string name="carta_escanear">Escanear carta</string>
     <string name="carta_vacia_titulo">Tu carta está vacía</string>
-    <!-- Con HU04 vuelve al texto del prototipo, que ofrece también la foto de la carta con IA. -->
-    <string name="carta_vacia_texto">Agrega tus platos uno por uno.</string>
+    <string name="carta_vacia_texto">Toma una foto de tu carta impresa y la IA la transcribe por ti, o agrega los platos uno por uno.</string>
 
     <!-- Alta de plato (M8, HU03) -->
     <string name="plato_nuevo_titulo">Nuevo plato</string>
@@ -362,6 +490,8 @@
     <string name="error_datos_menu">Falta el precio, una entrada o un segundo.</string>
     <string name="error_menu_ya_publicado">El menú de hoy ya está publicado.</string>
     <string name="error_pizarra_sin_menu">No encontramos un menú en la foto. Toma otra con toda la pizarra a la vista.</string>
+    <string name="error_carta_sin_platos">No encontramos platos en la foto. Toma otra con toda la carta a la vista.</string>
+    <string name="error_platos_leidos">Revisa los platos marcados en rojo.</string>
 
     <!-- Cabecera de Pedidos (O1) con la pausa (SCRUM-66). El resto de O1 llega con HU09. -->
     <string name="pedidos_titulo">Pedidos</string>
@@ -566,7 +696,6 @@
     <string name="admin_solicitudes">Solicitudes</string>
     <string name="admin_reportes">Reportes</string>
     <string name="admin_metricas">Métricas</string>
-    <string name="admin_reportes_provisional">Aquí verás las reseñas que reportan los comensales.</string>
     <string name="admin_datos">Datos</string>
     <string name="datos_titulo">Datos iniciales</string>
     <string name="datos_subtitulo">Carga locales, cartas, pedidos y reservas de prueba para probar la plataforma.</string>
@@ -612,6 +741,40 @@
         <item quantity="other">%d reenviados</item>
     </plurals>
 
+    <string name="moderacion_titulo">Reseñas reportadas</string>
+    <string name="moderacion_subtitulo">Elimina solo las abusivas o falsas. Cada acción queda registrada.</string>
+    <string name="moderacion_autor_local">%1$s → %2$s</string>
+    <string name="moderacion_comensal">Comensal</string>
+    <string name="moderacion_local">Local</string>
+    <string name="moderacion_sin_comentario">Sin comentario: solo calificó con estrellas.</string>
+    <plurals name="moderacion_reportes">
+        <item quantity="one">%d reporte</item>
+        <item quantity="other">%d reportes</item>
+    </plurals>
+    <string name="moderacion_motivo_ofensivo">Ofensiva o abusiva</string>
+    <string name="moderacion_motivo_falso">Falsa</string>
+    <string name="moderacion_motivo_spam">Spam o publicidad</string>
+    <string name="moderacion_motivo_otro">Otro motivo</string>
+    <string name="moderacion_vacio_titulo">No hay reseñas por revisar</string>
+    <string name="moderacion_vacio_texto">Cuando un comensal reporte una reseña, aparecerá aquí.</string>
+    <string name="moderacion_mantener">Mantener</string>
+    <string name="moderacion_eliminar">Eliminar reseña</string>
+    <string name="moderacion_eliminar_titulo">¿Eliminar la reseña de %1$s?</string>
+    <string name="moderacion_eliminar_texto">Dejará de verse y no contará en la calificación del local. Quedará registrado con tu usuario, la fecha y el motivo.</string>
+    <string name="moderacion_eliminar_confirmar">Eliminar</string>
+    <string name="moderacion_volver">Volver</string>
+    <string name="moderacion_mantenida">Se mantuvo la reseña de %1$s.</string>
+    <string name="moderacion_eliminada">Se eliminó la reseña de %1$s.</string>
+    <string name="moderacion_ok">OK</string>
+    <string name="moderacion_por_revisar">Por revisar</string>
+    <string name="moderacion_por_revisar_cantidad">Por revisar (%1$d)</string>
+    <string name="moderacion_historial">Historial</string>
+    <string name="moderacion_historial_eliminada">Reseña eliminada</string>
+    <string name="moderacion_historial_mantenida">Reseña mantenida</string>
+    <string name="moderacion_historial_por">por %1$s</string>
+    <string name="moderacion_historial_vacio_titulo">Todavía no hay acciones</string>
+    <string name="moderacion_historial_vacio_texto">Cada reseña que mantengas o elimines quedará registrada aquí, con la fecha y quién lo hizo.</string>
+
     <string name="solicitudes_titulo">Solicitudes de locales</string>
     <string name="solicitudes_subtitulo">Aprueba solo negocios reales. Un local aprobado aparece en el mapa de inmediato.</string>
     <string name="solicitudes_vacio_titulo">No hay solicitudes pendientes</string>
@@ -648,6 +811,7 @@
     <string name="error_motivo_faltante">Elige al menos un motivo del rechazo.</string>
     <string name="error_detalle_obligatorio">Si marcas «Otro», explica el motivo para que el local sepa qué corregir.</string>
     <string name="error_ya_revisada">Esta solicitud ya fue revisada. Vuelve a la lista para ver su estado.</string>
+    <string name="error_ya_moderada">Esta reseña ya fue revisada por otro administrador.</string>
 
     <string name="revisar_titulo">Revisar solicitud</string>
     <string name="revisar_categoria_cuenta">%1$s · cuenta %2$s</string>

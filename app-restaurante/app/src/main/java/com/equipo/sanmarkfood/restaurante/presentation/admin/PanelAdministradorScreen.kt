@@ -1,7 +1,5 @@
 package com.equipo.sanmarkfood.restaurante.presentation.admin
 
-import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -22,11 +20,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.equipo.sanmarkfood.restaurante.R
 import com.equipo.sanmarkfood.restaurante.presentation.admin.aprobacion.SolicitudesScreen
 import com.equipo.sanmarkfood.restaurante.presentation.admin.aprobacion.SolicitudesViewModel
 import com.equipo.sanmarkfood.restaurante.presentation.admin.dashboard_global.MetricasScreen
 import com.equipo.sanmarkfood.restaurante.presentation.admin.datos_iniciales.DatosInicialesScreen
+import com.equipo.sanmarkfood.restaurante.presentation.admin.moderacion.ModeracionScreen
+import com.equipo.sanmarkfood.restaurante.presentation.admin.moderacion.ModeracionViewModel
 import com.equipo.sanmarkfood.restaurante.ui.theme.extendedColors
 
 @Composable
@@ -35,9 +34,11 @@ fun PanelAdministradorScreen(
     onSesionCerrada: () -> Unit,
     viewModel: PanelAdministradorViewModel = hiltViewModel(),
     solicitudesViewModel: SolicitudesViewModel = hiltViewModel(),
+    moderacionViewModel: ModeracionViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val solicitudes by solicitudesViewModel.uiState.collectAsStateWithLifecycle()
+    val moderacion by moderacionViewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(uiState.sesionCerrada) {
         if (uiState.sesionCerrada) onSesionCerrada()
@@ -49,6 +50,7 @@ fun PanelAdministradorScreen(
             BarraAdministracion(
                 actual = uiState.pestana,
                 pendientes = solicitudes.cantidadPendientes ?: 0,
+                porRevisar = moderacion.cantidadPorRevisar ?: 0,
                 onElegir = viewModel::onElegirPestana,
             )
         },
@@ -61,11 +63,10 @@ fun PanelAdministradorScreen(
                 modifier = contenido,
                 viewModel = solicitudesViewModel,
             )
-            PestanaAdmin.REPORTES -> PestanaProvisionalAdmin(
-                pestana = PestanaAdmin.REPORTES,
-                texto = R.string.admin_reportes_provisional,
+            PestanaAdmin.REPORTES -> ModeracionScreen(
                 onSalir = viewModel::onCerrarSesion,
                 modifier = contenido,
+                viewModel = moderacionViewModel,
             )
             PestanaAdmin.METRICAS -> MetricasScreen(
                 onSalir = viewModel::onCerrarSesion,
@@ -80,23 +81,12 @@ fun PanelAdministradorScreen(
 }
 
 @Composable
-private fun PestanaProvisionalAdmin(
-    pestana: PestanaAdmin,
-    @StringRes texto: Int,
-    onSalir: () -> Unit,
-    modifier: Modifier = Modifier,
+private fun BarraAdministracion(
+    actual: PestanaAdmin,
+    pendientes: Int,
+    porRevisar: Int,
+    onElegir: (PestanaAdmin) -> Unit,
 ) {
-    Column(modifier = modifier) {
-        CabeceraAdministracion(
-            titulo = stringResource(pestana.etiqueta),
-            subtitulo = stringResource(texto),
-            onSalir = onSalir,
-        )
-    }
-}
-
-@Composable
-private fun BarraAdministracion(actual: PestanaAdmin, pendientes: Int, onElegir: (PestanaAdmin) -> Unit) {
     val colores = MaterialTheme.extendedColors
     NavigationBar(containerColor = colores.pizarra) {
         PestanaAdmin.entries.forEach { pestana ->
@@ -104,11 +94,14 @@ private fun BarraAdministracion(actual: PestanaAdmin, pendientes: Int, onElegir:
                 selected = pestana == actual,
                 onClick = { onElegir(pestana) },
                 icon = {
+                    val cantidad = when (pestana) {
+                        PestanaAdmin.SOLICITUDES -> pendientes
+                        PestanaAdmin.REPORTES -> porRevisar
+                        else -> 0
+                    }
                     BadgedBox(
                         badge = {
-                            if (pestana == PestanaAdmin.SOLICITUDES && pendientes > 0) {
-                                Badge { Text(text = pendientes.toString()) }
-                            }
+                            if (cantidad > 0) Badge { Text(text = cantidad.toString()) }
                         },
                     ) {
                         Icon(painter = painterResource(pestana.icono), contentDescription = null)

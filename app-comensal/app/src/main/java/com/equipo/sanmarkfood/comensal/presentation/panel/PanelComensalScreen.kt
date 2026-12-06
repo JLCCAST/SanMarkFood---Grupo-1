@@ -56,6 +56,7 @@ fun PanelComensalScreen(
     onModificarReserva: (String) -> Unit,
     onAbrirRestaurante: (String) -> Unit,
     onAbrirPedido: (String) -> Unit,
+    onIrAlCarrito: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -114,6 +115,8 @@ fun PanelComensalScreen(
                 onVerLocales = { seleccionada = Pestana.EXPLORAR.ordinal },
                 onAbrirReserva = onAbrirReserva,
                 onModificarReserva = onModificarReserva,
+                onAbrirPedido = onAbrirPedido,
+                onIrAlCarrito = onIrAlCarrito,
                 modifier = Modifier.padding(innerPadding)
             )
 

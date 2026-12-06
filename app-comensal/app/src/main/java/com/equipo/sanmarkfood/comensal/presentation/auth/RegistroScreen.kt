@@ -37,7 +37,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.equipo.sanmarkfood.comensal.R
 
@@ -87,7 +86,7 @@ fun RegistroScreen(
                 .padding(start = 4.dp, top = 8.dp)
                 .semantics { contentDescription = descripcionVolver }
         ) {
-            Text(text = "\u2190", fontSize = 24.sp)
+            Text(text = "\u2190", style = MaterialTheme.typography.headlineSmall)
         }
 
         Column(
@@ -147,8 +146,13 @@ fun RegistroScreen(
                 verticalAlignment = Alignment.Top
             ) {
                 Checkbox(checked = acceptedTerms, onCheckedChange = null)
+                val enlace = stringResource(R.string.politica_privacidad)
                 Text(
-                    text = stringResource(R.string.registro_acepto_terminos),
+                    text = textoConEnlace(
+                        texto = stringResource(R.string.registro_acepto_terminos, enlace),
+                        enlace = enlace,
+                        url = stringResource(R.string.url_politica_privacidad),
+                    ),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -201,7 +205,7 @@ private fun PasswordRule(text: String, fulfilled: Boolean) {
             ) {
                 Text(
                     text = "\u2713",
-                    fontSize = 14.sp,
+                    style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = tint
                 )

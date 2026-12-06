@@ -1,7 +1,9 @@
 package com.equipo.sanmarkfood.comensal.domain.usecase.resenas
 
 import com.equipo.sanmarkfood.comensal.domain.model.resenas.Calificacion
+import com.equipo.sanmarkfood.comensal.domain.model.resenas.DenunciaResena
 import com.equipo.sanmarkfood.comensal.domain.model.resenas.ErrorCalificar
+import com.equipo.sanmarkfood.comensal.domain.model.resenas.Resena
 import com.equipo.sanmarkfood.comensal.domain.repository.ResenasRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -13,6 +15,10 @@ class CalificarPedidoUseCaseTest {
 
     private class ResenasFalso : ResenasRepository {
         val enviadas = mutableListOf<Calificacion>()
+
+        override suspend fun listar(restauranteId: String, estrellas: Int?): List<Resena> = emptyList()
+
+        override suspend fun denunciar(denuncia: DenunciaResena) = Unit
 
         override suspend fun calificar(calificacion: Calificacion) {
             enviadas += calificacion

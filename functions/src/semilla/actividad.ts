@@ -39,14 +39,31 @@ const DIRECCION_DE_ENTREGA = {
 
 const MINUTOS_POR_DIA = 1_440;
 
+const LOCALES_CON_REPORTES = 2;
+
 const RESENAS = [
   { estrellas: 5, comentario: "Todo muy rico y llegó a tiempo.", gusto: true },
   { estrellas: 4, comentario: "Buena porción, el postre podría mejorar.", gusto: true },
   { estrellas: 2, comentario: "La comida llegó fría y tardó mucho.", gusto: false },
 ];
 
+const RESENAS_ANTERIORES = [
+  { estrellas: 4, comentario: "Rico, aunque tardó un poco.", gusto: true },
+  { estrellas: 5, comentario: "Bien servido y a buen precio.", gusto: true },
+  { estrellas: 4, comentario: "Buena atención, volvería.", gusto: true },
+  { estrellas: 5, comentario: "Llegó calientito, todo muy bueno.", gusto: true },
+];
+
 function haceMinutos(minutos: number): Timestamp {
   return Timestamp.fromMillis(Date.now() - minutos * 60_000);
+}
+
+function denunciantesDe(indiceLocal: number, estrellas: number, autorUid: string): string[] {
+  if (indiceLocal >= LOCALES_CON_REPORTES || estrellas > 2) return [];
+  return COMENSALES_DE_PRUEBA
+    .filter((comensal) => comensal.uid !== autorUid)
+    .slice(0, LOCALES_CON_REPORTES - indiceLocal)
+    .map((comensal) => comensal.uid);
 }
 
 function codigoRecojo(): string {
@@ -98,8 +115,13 @@ function pedidosDe(carta: CartaCargada, indiceLocal: number): PedidoDePrueba[] {
     const cantidad = 1 + ((semana + indiceLocal) % 3);
     for (let vez = 0; vez < cantidad; vez++) {
       pedidos.push({ modalidad: "recojo", metodoPago: vez % 2 === 0 ? "efectivo" : "tarjeta", estado: "entregado",
-        items: [itemPlato(carta, semana + vez)], minutos: (semana * 7 + vez) * MINUTOS_POR_DIA, estimado: 15 });
+        items: [itemPlato(carta, semana + vez)], minutos: (semana * 7 + vez) * MINUTOS_POR_DIA, estimado: 15,
+        ...(vez === 0 ? { resena: RESENAS_ANTERIORES[(semana + indiceLocal) % RESENAS_ANTERIORES.length] } : {}) });
     }
+  }
+  for (let vez = 0; vez < 2; vez++) {
+    pedidos.push({ modalidad: "recojo", metodoPago: "billetera", estado: "entregado",
+      items: [itemMenu(carta, vez), itemPlato(carta, vez + 2)], minutos: 180 + vez * 90, estimado: 15 });
   }
   return pedidos;
 }
@@ -164,15 +186,31 @@ export async function cargarActividadDePrueba(cartas: CartaCargada[]): Promise<A
         const platos = Object.fromEntries(
           pedido.items.filter((item) => item.platoId !== undefined).map((item) => [item.platoId, pedido.resena?.gusto]),
         );
-        lote.set(localRef.collection("resenas").doc(ref.id), {
+        const resenaRef = localRef.collection("resenas").doc(ref.id);
+        const denunciantes = denunciantesDe(indiceLocal, pedido.resena.estrellas, comensal.uid);
+        const reportadaEn = haceMinutos(pedido.minutos - 120);
+        lote.set(resenaRef, {
           comensalUid: comensal.uid,
           comensalNombre: comensal.nombre,
           estrellas: pedido.resena.estrellas,
           comentario: pedido.resena.comentario,
           platos,
+          ...(denunciantes.length > 0
+            ? {
+                moderacion: {
+                  estado: "pendiente",
+                  reportes: denunciantes.length,
+                  motivos: { falso: denunciantes.length },
+                  restauranteNombre: local.nombre,
+                  ultimoReporteEn: reportadaEn,
+                },
+              }
+            : {}),
           semilla: true,
           creadoEn: haceMinutos(pedido.minutos - 60),
         });
+        denunciantes.forEach((uid) =>
+          lote.set(resenaRef.collection("reportes").doc(uid), { motivo: "falso", semilla: true, creadoEn: reportadaEn }));
         estrellas.push(pedido.resena.estrellas);
       }
     });

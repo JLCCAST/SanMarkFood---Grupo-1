@@ -19,8 +19,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +30,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.equipo.sanmarkfood.comensal.R
+import com.equipo.sanmarkfood.comensal.domain.model.pedidos.Pedido
 import com.equipo.sanmarkfood.comensal.presentation.pedidos.DialogoErrorEnvio
+import com.equipo.sanmarkfood.comensal.presentation.pedidos.HojaArmarMenu
 import com.equipo.sanmarkfood.comensal.presentation.reservas.DialogoCancelarReserva
 import com.equipo.sanmarkfood.comensal.presentation.reservas.ListaReservas
 import com.equipo.sanmarkfood.comensal.presentation.reservas.ReservasActividadUiState
@@ -51,10 +53,14 @@ fun ActividadScreen(
     onVerLocales: () -> Unit,
     onAbrirReserva: (String) -> Unit,
     onModificarReserva: (String) -> Unit,
+    onAbrirPedido: (String) -> Unit,
+    onIrAlCarrito: () -> Unit,
     modifier: Modifier = Modifier,
     reservasViewModel: ReservasActividadViewModel = hiltViewModel(),
+    pedidosViewModel: PedidosActividadViewModel = hiltViewModel(),
 ) {
     val reservas by reservasViewModel.uiState.collectAsState()
+    val pedidos by pedidosViewModel.uiState.collectAsState()
     var pestana by rememberSaveable { mutableIntStateOf(PestanaActividad.PEDIDOS.ordinal) }
 
     reservas.porCancelar?.let { reserva ->
@@ -66,6 +72,46 @@ fun ActividadScreen(
         )
     }
     reservas.error?.let { DialogoErrorEnvio(mensajeDeErrorReserva(it), reservasViewModel::cerrarError) }
+
+    pedidos.pedidoSeleccionado?.let { pedido ->
+        HojaDetallePedidoPasado(
+            pedido = pedido,
+            repitiendo = pedidos.repitiendo,
+            onCerrar = pedidosViewModel::cerrarDetalle,
+            onRepetir = { pedidosViewModel.repetirPedido(it) }
+        )
+    }
+    pedidos.pedidoPorConfirmarReemplazo?.let { pedido ->
+        DialogoReemplazarCarrito(
+            pedido = pedido,
+            onCancelar = pedidosViewModel::cancelarReemplazoCarrito,
+            onConfirmar = { pedidosViewModel.repetirPedido(pedido, reemplazarCarrito = true) }
+        )
+    }
+    pedidos.menusPorElegir?.let { porElegir ->
+        HojaArmarMenu(
+            menu = porElegir.menu,
+            armado = porElegir.armado,
+            puedeAgregar = porElegir.menuArmado != null,
+            onElegirEntrada = pedidosViewModel::elegirEntrada,
+            onElegirSegundo = pedidosViewModel::elegirSegundo,
+            onAgregar = pedidosViewModel::confirmarMenu,
+            onCerrar = pedidosViewModel::cancelarMenus
+        )
+    }
+    if (pedidos.sinItemsDisponibles) {
+        DialogoSinItemsDisponibles(onCerrar = pedidosViewModel::cerrarAvisoSinItems)
+    }
+    if (pedidos.errorAlRepetir) {
+        DialogoErrorEnvio(R.string.carta_error_desconocido, pedidosViewModel::cerrarErrorAlRepetir)
+    }
+
+    LaunchedEffect(pedidos.irAlCarritoConAviso) {
+        if (pedidos.irAlCarritoConAviso != null) {
+            pedidosViewModel.navegacionAlCarritoHecha()
+            onIrAlCarrito()
+        }
+    }
 
     LaunchedEffect(abrirReservas) {
         if (abrirReservas) {
@@ -110,17 +156,67 @@ fun ActividadScreen(
             }
         }
         when (PestanaActividad.entries[pestana]) {
-            PestanaActividad.PEDIDOS -> Text(
-                text = stringResource(R.string.actividad_pedidos_pronto),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 40.dp)
+            PestanaActividad.PEDIDOS -> ContenidoPedidos(
+                estado = pedidos,
+                onReintentar = pedidosViewModel::reintentar,
+                onVerLocales = onVerLocales,
+                onAbrirEnCurso = onAbrirPedido,
+                onAbrirDetalle = pedidosViewModel::abrirDetalle,
+                onRepetirPedido = { pedidosViewModel.repetirPedido(it) }
             )
             PestanaActividad.RESERVAS -> ContenidoReservas(reservas, reservasViewModel::reintentar, onVerLocales, onAbrirReserva)
         }
+    }
+}
+
+@Composable
+private fun ContenidoPedidos(
+    estado: PedidosActividadUiState,
+    onReintentar: () -> Unit,
+    onVerLocales: () -> Unit,
+    onAbrirEnCurso: (String) -> Unit,
+    onAbrirDetalle: (Pedido) -> Unit,
+    onRepetirPedido: (Pedido) -> Unit,
+) {
+    when {
+        estado.cargando -> Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(40.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
+        estado.sinConexion -> Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 40.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.envio_sin_conexion_titulo),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = stringResource(R.string.actividad_sin_conexion),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            OutlinedButton(onClick = onReintentar) { Text(stringResource(R.string.envio_reintentar)) }
+        }
+        estado.pedidoEnCurso == null && estado.pedidosPasados.isEmpty() -> SinPedidosHistorial(onVerLocales)
+        else -> ListaHistorialPedidos(
+            pedidoEnCurso = estado.pedidoEnCurso,
+            pedidosPasados = estado.pedidosPasados,
+            repitiendo = estado.repitiendo,
+            onAbrirEnCurso = onAbrirEnCurso,
+            onAbrirDetalle = onAbrirDetalle,
+            onRepetirPedido = onRepetirPedido,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
     }
 }
 

@@ -52,6 +52,7 @@ import com.equipo.sanmarkfood.restaurante.presentation.menu.ModoArmarMenu
 import com.equipo.sanmarkfood.restaurante.presentation.menu.SeccionMenu
 import com.equipo.sanmarkfood.restaurante.presentation.pedidos.BandejaPedidos
 import com.equipo.sanmarkfood.restaurante.presentation.pedidos.CabeceraPedidos
+import com.equipo.sanmarkfood.restaurante.presentation.resenas.ResenasScreen
 import com.equipo.sanmarkfood.restaurante.presentation.reservas.ReservasScreen
 import com.equipo.sanmarkfood.restaurante.ui.theme.ApprestauranteTheme
 
@@ -66,6 +67,7 @@ fun PanelLocalScreen(
     onCorregir: () -> Unit,
     onEditarHorario: () -> Unit,
     onAgregarPlato: () -> Unit,
+    onEscanearCarta: () -> Unit,
     onAbrirPlato: (platoId: String) -> Unit,
     onArmarMenu: (ModoArmarMenu) -> Unit,
     onFotoPizarra: () -> Unit,
@@ -87,6 +89,7 @@ fun PanelLocalScreen(
         onCorregir = onCorregir,
         onEditarHorario = onEditarHorario,
         onAgregarPlato = onAgregarPlato,
+        onEscanearCarta = onEscanearCarta,
         onAbrirPlato = onAbrirPlato,
         onArmarMenu = onArmarMenu,
         onFotoPizarra = onFotoPizarra,
@@ -108,6 +111,7 @@ private fun PanelLocalContenido(
     onCorregir: () -> Unit,
     onEditarHorario: () -> Unit,
     onAgregarPlato: () -> Unit,
+    onEscanearCarta: () -> Unit,
     onAbrirPlato: (platoId: String) -> Unit,
     onArmarMenu: (ModoArmarMenu) -> Unit,
     onFotoPizarra: () -> Unit,
@@ -162,18 +166,22 @@ private fun PanelLocalContenido(
                 SeccionMenu.CARTA -> CartaScreen(
                     onElegirSeccion = onElegirSeccionMenu,
                     onAgregarPlato = onAgregarPlato,
+                    onEscanearCarta = onEscanearCarta,
                     onAbrirPlato = onAbrirPlato,
                     modifier = contenido,
                 )
             }
-            PestanaPanel.RESENAS -> PestanaProvisional(
-                icono = R.drawable.ic_resenas,
-                texto = stringResource(
-                    if (aprobado) R.string.provisional_resenas_aprobado else R.string.provisional_resenas_pendiente
-                ),
-                modifier = contenido,
-            )
+            PestanaPanel.RESENAS -> if (aprobado) {
+                ResenasScreen(modifier = contenido)
+            } else {
+                PestanaProvisional(
+                    icono = R.drawable.ic_resenas,
+                    texto = stringResource(R.string.provisional_resenas_pendiente),
+                    modifier = contenido,
+                )
+            }
             PestanaPanel.NEGOCIO -> NegocioScreen(
+                conIndicadores = aprobado,
                 // Rechazado, cambiar los datos es corregirlos: termina en «Guardar y reenviar a revisión» (R7).
                 onEditarPerfil = if (rechazado) onCorregir else onEditarPerfil,
                 onEditarHorario = onEditarHorario,
@@ -327,6 +335,7 @@ private fun PanelLocalPreview() {
                 onCorregir = {},
                 onEditarHorario = {},
                 onAgregarPlato = {},
+                onEscanearCarta = {},
                 onAbrirPlato = {},
                 onArmarMenu = {},
                 onFotoPizarra = {},

@@ -11,6 +11,8 @@ plugins {
 
 // La clave de Maps va en local.properties (MAPS_API_KEY=...), que no se sube al repositorio.
 // Sin ella la app compila y abre, pero el mapa sale en blanco.
+// La llave de subida a Google Play también: FIRMA_ARCHIVO, FIRMA_CLAVE_ALMACEN, FIRMA_ALIAS y FIRMA_CLAVE_LLAVE.
+// Sin ellas, la versión release sale sin firmar.
 val localProperties = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
@@ -39,10 +41,22 @@ android {
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey ?: "YOUR_KEY_HERE"
     }
 
+    signingConfigs {
+        create("release") {
+            localProperties.getProperty("FIRMA_ARCHIVO")?.let { storeFile = file(it) }
+            storePassword = localProperties.getProperty("FIRMA_CLAVE_ALMACEN")
+            keyAlias = localProperties.getProperty("FIRMA_ALIAS")
+            keyPassword = localProperties.getProperty("FIRMA_CLAVE_LLAVE")
+        }
+    }
+
     buildTypes {
         release {
+            if (localProperties.containsKey("FIRMA_ARCHIVO")) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             optimization {
-                enable = false
+                enable = true
             }
         }
     }
@@ -94,6 +108,7 @@ dependencies {
     debugImplementation("com.google.firebase:firebase-appcheck-debug")
     releaseImplementation("com.google.firebase:firebase-appcheck-playintegrity")
     testImplementation(libs.junit)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

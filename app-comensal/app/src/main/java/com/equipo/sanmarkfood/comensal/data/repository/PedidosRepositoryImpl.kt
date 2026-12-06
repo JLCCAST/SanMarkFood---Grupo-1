@@ -36,6 +36,9 @@ class PedidosRepositoryImpl @Inject constructor(
     override fun observarPedidosRecientes(comensalUid: String): Flow<List<Pedido>> =
         dataSource.observarPedidosRecientes(comensalUid, PEDIDOS_RECIENTES).catch { throw it.aErrorPedidos() }
 
+    override fun observarHistorialPedidos(comensalUid: String): Flow<List<Pedido>> =
+        dataSource.observarHistorialPedidos(comensalUid).catch { throw it.aErrorPedidos() }
+
     override suspend fun cancelarPedido(pedidoId: String) {
         llamarFuncion(json, ErrorCancelarPedido.SinConexion, ::errorDeCancelar) {
             api.actualizarPedido(ActualizarPedidoDto(pedidoId = pedidoId, accion = "cancelar"))

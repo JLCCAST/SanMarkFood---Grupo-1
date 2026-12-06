@@ -71,6 +71,7 @@ import com.equipo.sanmarkfood.comensal.domain.model.pedidos.DisponibilidadMenu
 import com.equipo.sanmarkfood.comensal.presentation.pedidos.formatoSoles
 import com.equipo.sanmarkfood.comensal.domain.model.pedidos.Plato
 import java.util.Locale
+import androidx.compose.material3.TextButton
 
 // Claves del horario guardado en Firestore y el nombre que se muestra de cada día.
 private val DIAS_DE_LA_SEMANA = listOf(
@@ -90,6 +91,8 @@ fun DetalleRestauranteScreen(
     onVerEnMapa: (String) -> Unit,
     onVerPedido: () -> Unit,
     onReservar: (String) -> Unit,
+    onVerResenas: (String) -> Unit,
+    onPreguntar: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DescubrimientoViewModel = hiltViewModel(),
     cartaViewModel: CartaViewModel = hiltViewModel()
@@ -116,6 +119,8 @@ fun DetalleRestauranteScreen(
         onVerEnMapa = { onVerEnMapa(restauranteId) },
         onVerPedido = onVerPedido,
         onReservar = { onReservar(restauranteId) },
+        onVerResenas = { onVerResenas(restauranteId) },
+        onPreguntar = { onPreguntar(restauranteId) },
         carta = carta,
         onAgregarPlato = { cartaViewModel.agregar(it, restaurante.nombre) },
         onCambiarCantidad = cartaViewModel::cambiarCantidad,
@@ -143,6 +148,8 @@ private fun DetalleRestauranteContent(
     onVerEnMapa: () -> Unit,
     onVerPedido: () -> Unit,
     onReservar: () -> Unit,
+    onVerResenas: () -> Unit,
+    onPreguntar: () -> Unit,
     carta: CartaUiState,
     onAgregarPlato: (Plato) -> Unit,
     onCambiarCantidad: (String, Int) -> Unit,
@@ -392,7 +399,7 @@ private fun DetalleRestauranteContent(
                     )
                 }
                 OutlinedButton(
-                    onClick = { },
+                    onClick = onPreguntar,
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(imageVector = Icons.AutoMirrored.Filled.Send, contentDescription = null)
@@ -402,49 +409,57 @@ private fun DetalleRestauranteContent(
             }
 
             // Calificación: solo si el local ya tiene reseñas.
-            val promedio = restaurante.calificacionPromedio
-            if (promedio != null && restaurante.totalResenas > 0) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Star,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = String.format(Locale.US, "%.1f", promedio),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = restaurante.resumenResenas
-                                ?.let { stringResource(R.string.detalle_resumen_ia, it.trimEnd('.')) }
-                                ?: stringResource(R.string.detalle_calificacion_general),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Text(
-                        text = pluralStringResource(
-                            R.plurals.detalle_resenas,
-                            restaurante.totalResenas,
-                            restaurante.totalResenas
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = guinda,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            } else {
-                Text(
-                    text = stringResource(R.string.descubrimiento_sin_resenas),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+      // Calificación y acceso a las reseñas.
+val promedio = restaurante.calificacionPromedio
+
+if (promedio != null && restaurante.totalResenas > 0) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Icon(
+            imageVector = Icons.Default.Star,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurface
+        )
+
+        Text(
+            text = String.format(Locale.US, "%.1f", promedio),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            text = pluralStringResource(
+                R.plurals.detalle_resenas,
+                restaurante.totalResenas,
+                restaurante.totalResenas
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+
+    TextButton(
+        onClick = onVerResenas,
+        modifier = Modifier.align(Alignment.Start)
+    ) {
+        Text(stringResource(R.string.descubrimiento_ver_resenas))
+    }
+} else {
+    Text(
+        text = stringResource(R.string.descubrimiento_sin_resenas),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+
+    TextButton(
+        onClick = onVerResenas,
+        modifier = Modifier.align(Alignment.Start)
+    ) {
+        Text(stringResource(R.string.descubrimiento_ver_resenas))
+    }
+}
 
             if (restaurante.pausado) AvisoLocalEnPausa()
 

@@ -78,6 +78,15 @@ service cloud.firestore {
       allow read: if esAdministrador();
     }
 
+    match /{ruta=**}/resenas/{pedidoId} {
+      allow read: if esAdministrador();
+    }
+
+    match /moderaciones/{moderacionId} {
+      allow read: if esAdministrador();
+      allow write: if false;
+    }
+
     match /reservas/{reservaId} {
       allow read: if participa(resource.data);
       allow write: if false;
@@ -293,6 +302,11 @@ service cloud.firestore {
           && request.resource.data.estado in ['publicado', 'terminado']
           && request.resource.data.origen in ['ayer', 'cero', 'ia'];
         allow delete: if false;
+      }
+
+      match /resenas/{pedidoId} {
+        allow read: if esDueno() || esAdministrador();
+        allow write: if false;
       }
 
       match /franjas/{franjaId} {

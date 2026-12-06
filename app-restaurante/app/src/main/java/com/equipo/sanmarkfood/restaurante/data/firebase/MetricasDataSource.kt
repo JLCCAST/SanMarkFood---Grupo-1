@@ -24,7 +24,9 @@ class MetricasDataSource @Inject constructor(
             .whereEqualTo("reenviado", true)
     )
 
-    suspend fun contarResenasReportadas(): Int = contar(firestore.collectionGroup("reportes"))
+    suspend fun contarResenasReportadas(): Int = contar(
+        firestore.collectionGroup("resenas").whereEqualTo("moderacion.estado", MODERACION_PENDIENTE)
+    )
 
     suspend fun contarPedidos(desde: Date, hasta: Date): Int = contar(
         firestore.collection("pedidos")
