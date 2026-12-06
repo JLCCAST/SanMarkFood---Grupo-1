@@ -1,5 +1,6 @@
 package com.equipo.sanmarkfood.restaurante.data.firebase
 
+import com.equipo.sanmarkfood.restaurante.domain.model.admin.AccionModeracion
 import com.equipo.sanmarkfood.restaurante.domain.model.admin.ResenaReportada
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
@@ -25,7 +26,22 @@ class ModeracionDataSource @Inject constructor(
         awaitClose { registro.remove() }
     }
 
+    fun observarHistorial(): Flow<List<AccionModeracion>> = callbackFlow {
+        val registro = firestore.collection("moderaciones")
+            .orderBy("creadoEn", Query.Direction.DESCENDING)
+            .limit(MAX_HISTORIAL)
+            .addSnapshotListener { fotos, error ->
+                if (error != null) {
+                    close(error.aErrorAdmin())
+                    return@addSnapshotListener
+                }
+                trySend(fotos?.documents.orEmpty().mapNotNull { it.aAccionModeracion() })
+            }
+        awaitClose { registro.remove() }
+    }
+
     private companion object {
         const val ESTADO_PENDIENTE = "pendiente"
+        const val MAX_HISTORIAL = 50L
     }
 }

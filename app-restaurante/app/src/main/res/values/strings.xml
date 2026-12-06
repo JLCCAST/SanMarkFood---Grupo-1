@@ -766,6 +766,14 @@
     <string name="moderacion_mantenida">Se mantuvo la reseña de %1$s.</string>
     <string name="moderacion_eliminada">Se eliminó la reseña de %1$s.</string>
     <string name="moderacion_ok">OK</string>
+    <string name="moderacion_por_revisar">Por revisar</string>
+    <string name="moderacion_por_revisar_cantidad">Por revisar (%1$d)</string>
+    <string name="moderacion_historial">Historial</string>
+    <string name="moderacion_historial_eliminada">Reseña eliminada</string>
+    <string name="moderacion_historial_mantenida">Reseña mantenida</string>
+    <string name="moderacion_historial_por">por %1$s</string>
+    <string name="moderacion_historial_vacio_titulo">Todavía no hay acciones</string>
+    <string name="moderacion_historial_vacio_texto">Cada reseña que mantengas o elimines quedará registrada aquí, con la fecha y quién lo hizo.</string>
 
     <string name="solicitudes_titulo">Solicitudes de locales</string>
     <string name="solicitudes_subtitulo">Aprueba solo negocios reales. Un local aprobado aparece en el mapa de inmediato.</string>

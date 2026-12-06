@@ -6,26 +6,34 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -44,15 +52,19 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.equipo.sanmarkfood.restaurante.R
+import com.equipo.sanmarkfood.restaurante.domain.model.admin.AccionModeracion
 import com.equipo.sanmarkfood.restaurante.domain.model.admin.DecisionModeracion
+import com.equipo.sanmarkfood.restaurante.domain.model.admin.ErrorAdmin
 import com.equipo.sanmarkfood.restaurante.domain.model.admin.MotivoReporte
 import com.equipo.sanmarkfood.restaurante.domain.model.admin.ResenaReportada
 import com.equipo.sanmarkfood.restaurante.presentation.admin.CabeceraAdministracion
 import com.equipo.sanmarkfood.restaurante.presentation.admin.MensajeErrorAdmin
+import com.equipo.sanmarkfood.restaurante.presentation.admin.fechaCorta
 import com.equipo.sanmarkfood.restaurante.presentation.admin.mensaje
 import com.equipo.sanmarkfood.restaurante.presentation.auth.BotonPrincipal
 import com.equipo.sanmarkfood.restaurante.presentation.resenas.Estrellas
 import com.equipo.sanmarkfood.restaurante.ui.theme.ApprestauranteTheme
+import java.util.Locale
 
 @Composable
 fun ModeracionScreen(
@@ -65,6 +77,7 @@ fun ModeracionScreen(
     ModeracionContenido(
         uiState = uiState,
         onSalir = onSalir,
+        onElegirPestana = viewModel::onElegirPestana,
         onReintentar = viewModel::onReintentar,
         onMantener = viewModel::onMantener,
         onEliminar = viewModel::onEliminar,
@@ -84,6 +97,7 @@ fun ModeracionScreen(
 private fun ModeracionContenido(
     uiState: ModeracionUiState,
     onSalir: () -> Unit,
+    onElegirPestana: (PestanaModeracion) -> Unit,
     onReintentar: () -> Unit,
     onMantener: (ResenaReportada) -> Unit,
     onEliminar: (ResenaReportada) -> Unit,
@@ -105,6 +119,7 @@ private fun ModeracionContenido(
         ListaReportadas(
             uiState = uiState,
             onSalir = onSalir,
+            onElegirPestana = onElegirPestana,
             onReintentar = onReintentar,
             onMantener = onMantener,
             onEliminar = onEliminar,
@@ -117,6 +132,7 @@ private fun ModeracionContenido(
 private fun ListaReportadas(
     uiState: ModeracionUiState,
     onSalir: () -> Unit,
+    onElegirPestana: (PestanaModeracion) -> Unit,
     onReintentar: () -> Unit,
     onMantener: (ResenaReportada) -> Unit,
     onEliminar: (ResenaReportada) -> Unit,
@@ -127,59 +143,190 @@ private fun ListaReportadas(
             subtitulo = stringResource(R.string.moderacion_subtitulo),
             onSalir = onSalir,
         )
+        PestanasModeracion(
+            actual = uiState.pestana,
+            porRevisar = uiState.cantidadPorRevisar,
+            onElegir = onElegirPestana,
+        )
 
-        val error = uiState.error
-        when {
-            uiState.cargando -> Box(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                contentAlignment = Alignment.Center,
+        when (uiState.pestana) {
+            PestanaModeracion.POR_REVISAR -> ContenidoConEstados(
+                cargando = uiState.cargando,
+                error = uiState.error,
+                vacio = uiState.reportadas.isEmpty(),
+                tituloVacio = R.string.moderacion_vacio_titulo,
+                textoVacio = R.string.moderacion_vacio_texto,
+                onReintentar = onReintentar,
             ) {
-                CircularProgressIndicator()
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    items(uiState.reportadas, key = { it.clave }) { reportada ->
+                        TarjetaReportada(
+                            reportada = reportada,
+                            enProceso = reportada.clave in uiState.enProceso,
+                            onMantener = { onMantener(reportada) },
+                            onEliminar = { onEliminar(reportada) },
+                        )
+                    }
+                }
             }
 
-            error != null -> Column(
-                modifier = Modifier.weight(1f).fillMaxWidth().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
+            PestanaModeracion.HISTORIAL -> ContenidoConEstados(
+                cargando = uiState.historial.cargando,
+                error = uiState.historial.error,
+                vacio = uiState.historial.acciones.isEmpty(),
+                tituloVacio = R.string.moderacion_historial_vacio_titulo,
+                textoVacio = R.string.moderacion_historial_vacio_texto,
+                onReintentar = onReintentar,
             ) {
-                MensajeErrorAdmin(error = error)
-                BotonPrincipal(texto = stringResource(R.string.arranque_reintentar), onClick = onReintentar)
-            }
-
-            uiState.reportadas.isEmpty() -> Column(
-                modifier = Modifier.weight(1f).fillMaxWidth().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = stringResource(R.string.moderacion_vacio_titulo),
-                    style = MaterialTheme.typography.titleSmall,
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    text = stringResource(R.string.moderacion_vacio_texto),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-            }
-
-            else -> LazyColumn(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                items(uiState.reportadas, key = { it.clave }) { reportada ->
-                    TarjetaReportada(
-                        reportada = reportada,
-                        enProceso = reportada.clave in uiState.enProceso,
-                        onMantener = { onMantener(reportada) },
-                        onEliminar = { onEliminar(reportada) },
-                    )
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                ) {
+                    itemsIndexed(uiState.historial.acciones, key = { _, accion -> accion.id }) { indice, accion ->
+                        if (indice > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        FilaHistorial(accion = accion)
+                    }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun PestanasModeracion(
+    actual: PestanaModeracion,
+    porRevisar: Int?,
+    onElegir: (PestanaModeracion) -> Unit,
+) {
+    SecondaryTabRow(
+        selectedTabIndex = actual.ordinal,
+        containerColor = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        indicator = {
+            TabRowDefaults.SecondaryIndicator(
+                modifier = Modifier.tabIndicatorOffset(actual.ordinal),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        },
+    ) {
+        PestanaModeracion.entries.forEach { pestana ->
+            Tab(
+                selected = pestana == actual,
+                onClick = { onElegir(pestana) },
+                selectedContentColor = MaterialTheme.colorScheme.onSurface,
+                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = {
+                    Text(
+                        text = when {
+                            pestana == PestanaModeracion.HISTORIAL -> stringResource(R.string.moderacion_historial)
+                            porRevisar != null -> stringResource(R.string.moderacion_por_revisar_cantidad, porRevisar)
+                            else -> stringResource(R.string.moderacion_por_revisar)
+                        },
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.ContenidoConEstados(
+    cargando: Boolean,
+    error: ErrorAdmin?,
+    vacio: Boolean,
+    @StringRes tituloVacio: Int,
+    @StringRes textoVacio: Int,
+    onReintentar: () -> Unit,
+    contenido: @Composable () -> Unit,
+) {
+    when {
+        cargando -> Box(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentAlignment = Alignment.Center,
+        ) {
+            CircularProgressIndicator()
+        }
+
+        error != null -> Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            MensajeErrorAdmin(error = error)
+            BotonPrincipal(texto = stringResource(R.string.arranque_reintentar), onClick = onReintentar)
+        }
+
+        vacio -> Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = stringResource(tituloVacio),
+                style = MaterialTheme.typography.titleSmall,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = stringResource(textoVacio),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+
+        else -> Box(modifier = Modifier.weight(1f).fillMaxWidth()) { contenido() }
+    }
+}
+
+@Composable
+private fun FilaHistorial(accion: AccionModeracion) {
+    val eliminada = accion.decision == DecisionModeracion.ELIMINAR
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            text = fechaCorta(accion.fecha),
+            modifier = Modifier.width(44.dp),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = stringResource(
+                    if (eliminada) R.string.moderacion_historial_eliminada else R.string.moderacion_historial_mantenida
+                ),
+                style = MaterialTheme.typography.titleSmall,
+                color = if (eliminada) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary,
+            )
+            Text(
+                text = detalleHistorial(accion),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            if (accion.administrador.isNotBlank()) {
+                Text(
+                    text = stringResource(R.string.moderacion_historial_por, accion.administrador),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun detalleHistorial(accion: AccionModeracion): String {
+    val partes = listOfNotNull(
+        accion.restauranteNombre.ifBlank { stringResource(R.string.moderacion_local) },
+        accion.comensalNombre.ifBlank { null },
+        accion.motivo?.let { stringResource(it.etiqueta()).lowercase(Locale.forLanguageTag("es-PE")) },
+    )
+    return partes.joinToString(" · ")
 }
 
 @Composable
@@ -341,6 +488,7 @@ private fun ModeracionPreview() {
                     ),
                 ),
                 onSalir = {},
+                onElegirPestana = {},
                 onReintentar = {},
                 onMantener = {},
                 onEliminar = {},
