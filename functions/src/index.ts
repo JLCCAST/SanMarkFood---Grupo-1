@@ -15,3 +15,4 @@ export { eliminarCuenta } from "./eliminarCuenta.js";
 export { rankingPlatos } from "./rankingPlatos.js";
 export { listarResenas } from "./listarResenas.js";
 export { responderResena } from "./responderResena.js";
+export { denunciarResena } from "./denunciarResena.js";
