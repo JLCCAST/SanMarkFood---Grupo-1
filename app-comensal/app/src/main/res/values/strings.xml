@@ -115,6 +115,9 @@
     <string name="canal_reservas_id" translatable="false">reservas</string>
     <string name="canal_reservas">Reservas</string>
     <string name="canal_reservas_descripcion">Te avisamos cuando el local responde tu reserva.</string>
+    <string name="canal_resenas_id" translatable="false">resenas</string>
+    <string name="canal_resenas">Reseñas</string>
+    <string name="canal_resenas_descripcion">Te avisamos cuando un local responde tu reseña.</string>
 
     <!-- Invitado -->
     <string name="invitado_titulo">Estás explorando sin cuenta</string>

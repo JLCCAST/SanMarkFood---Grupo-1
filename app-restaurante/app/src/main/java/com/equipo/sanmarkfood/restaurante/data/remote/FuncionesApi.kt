@@ -16,7 +16,16 @@ interface FuncionesApi {
 
     @POST("rankingPlatos")
     suspend fun rankingPlatos(@Body rango: RangoDto): RankingPlatosDto
+
+    @POST("responderResena")
+    suspend fun responderResena(@Body respuesta: RespuestaResenaDto): ResenaRespondidaDto
 }
+
+@Serializable
+data class RespuestaResenaDto(val pedidoId: String, val respuesta: String)
+
+@Serializable
+data class ResenaRespondidaDto(val pedidoId: String)
 
 @Serializable
 data class RangoDto(val desde: Long, val hasta: Long)
