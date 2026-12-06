@@ -586,6 +586,10 @@ La primera vez descarga el emulador de Firestore (unos 137 MB).
 
 **Al agregar código:** si Firestore lee una clase nueva con `toObject()`, agrégala a `keepRules/firestore.keep` del comensal; si no, R8 le cambia los nombres a sus campos y la app los lee vacíos. Si una ruta de `Rutas.kt` recibe un `enum`, agrégalo a `keepRules/navegacion.keep`: Navigation lo busca por su nombre y, sin la regla, la app se cierra al abrir (pasó con `ModoFormulario` y `ModoArmarMenu`). Antes de subir un AAB, prueba la versión release en el celular: R8 puede romper cosas que en debug funcionan.
 
+## Pruebas (HU17)
+
+Las pruebas unitarias van en `app/src/test/` de cada app, con la misma carpeta que el código que prueban, y se corren con `./gradlew :app:testDebugUnitTest`. Los casos de uso se prueban con repositorios falsos escritos a mano (sin Mockito). Los ViewModel también (SCRUM-140): se arman con sus casos de uso reales sobre repositorios falsos, y `presentation/ReglaDespachadorPrincipal.kt` cambia `Dispatchers.Main` por uno de prueba (`kotlinx-coroutines-test`) para que `viewModelScope` corra en la prueba. Hoy están el inicio de sesión de las dos apps y la revisión de la carta leída (M10). Si agregas un método a una interfaz de repositorio, agrégalo también a sus falsos: si no, las pruebas no compilan.
+
 ## Convenciones de código
 
 Para que el código de los tres integrantes se lea como si lo hubiera escrito una sola persona:
