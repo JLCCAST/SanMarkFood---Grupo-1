@@ -2,8 +2,10 @@ package com.equipo.sanmarkfood.restaurante.presentation.admin.moderacion
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.equipo.sanmarkfood.restaurante.domain.model.admin.DecisionModeracion
 import com.equipo.sanmarkfood.restaurante.domain.model.admin.ErrorAdmin
 import com.equipo.sanmarkfood.restaurante.domain.model.admin.ResenaReportada
+import com.equipo.sanmarkfood.restaurante.domain.usecase.admin.ModerarResenaUseCase
 import com.equipo.sanmarkfood.restaurante.domain.usecase.admin.ObservarResenasReportadasUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -15,10 +17,18 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+sealed interface AvisoModeracion {
+    data class Hecha(val comensal: String, val decision: DecisionModeracion) : AvisoModeracion
+    data class Fallo(val error: ErrorAdmin) : AvisoModeracion
+}
+
 data class ModeracionUiState(
     val cargando: Boolean = true,
     val reportadas: List<ResenaReportada> = emptyList(),
     val error: ErrorAdmin? = null,
+    val enProceso: Set<String> = emptySet(),
+    val confirmarEliminar: ResenaReportada? = null,
+    val aviso: AvisoModeracion? = null,
 ) {
     val cantidadPorRevisar: Int?
         get() = reportadas.size.takeUnless { cargando || error != null }
@@ -26,7 +36,8 @@ data class ModeracionUiState(
 
 @HiltViewModel
 class ModeracionViewModel @Inject constructor(
-    private val observarResenasReportadas: ObservarResenasReportadasUseCase
+    private val observarResenasReportadas: ObservarResenasReportadasUseCase,
+    private val moderarResena: ModerarResenaUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ModeracionUiState())
@@ -39,6 +50,34 @@ class ModeracionViewModel @Inject constructor(
     }
 
     fun onReintentar() = observar()
+
+    fun onMantener(reportada: ResenaReportada) = moderar(reportada, DecisionModeracion.MANTENER)
+
+    fun onEliminar(reportada: ResenaReportada) = _uiState.update { it.copy(confirmarEliminar = reportada) }
+
+    fun onCancelarEliminar() = _uiState.update { it.copy(confirmarEliminar = null) }
+
+    fun onConfirmarEliminar() {
+        val reportada = _uiState.value.confirmarEliminar ?: return
+        _uiState.update { it.copy(confirmarEliminar = null) }
+        moderar(reportada, DecisionModeracion.ELIMINAR)
+    }
+
+    fun onAvisoMostrado() = _uiState.update { it.copy(aviso = null) }
+
+    private fun moderar(reportada: ResenaReportada, decision: DecisionModeracion) {
+        if (reportada.clave in _uiState.value.enProceso) return
+        _uiState.update { it.copy(enProceso = it.enProceso + reportada.clave) }
+        viewModelScope.launch {
+            val aviso = try {
+                moderarResena(reportada, decision)
+                AvisoModeracion.Hecha(reportada.comensalNombre, decision)
+            } catch (e: ErrorAdmin) {
+                AvisoModeracion.Fallo(e)
+            }
+            _uiState.update { it.copy(enProceso = it.enProceso - reportada.clave, aviso = aviso) }
+        }
+    }
 
     private fun observar() {
         observacion?.cancel()

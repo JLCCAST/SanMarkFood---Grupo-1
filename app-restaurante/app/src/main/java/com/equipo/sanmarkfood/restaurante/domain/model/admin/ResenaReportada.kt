@@ -2,6 +2,8 @@ package com.equipo.sanmarkfood.restaurante.domain.model.admin
 
 enum class MotivoReporte { OFENSIVO, FALSO, SPAM, OTRO }
 
+enum class DecisionModeracion { MANTENER, ELIMINAR }
+
 data class ResenaReportada(
     val restauranteId: String,
     val restauranteNombre: String,
@@ -13,6 +15,8 @@ data class ResenaReportada(
     val motivos: Map<MotivoReporte, Int>,
     val ultimoReporteEn: Long,
 ) {
+    val clave: String get() = "$restauranteId/$resenaId"
+
     val motivoPrincipal: MotivoReporte?
         get() = motivos.entries
             .filter { it.value > 0 }

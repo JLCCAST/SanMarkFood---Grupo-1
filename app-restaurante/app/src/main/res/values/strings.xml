@@ -757,6 +757,15 @@
     <string name="moderacion_motivo_otro">Otro motivo</string>
     <string name="moderacion_vacio_titulo">No hay reseñas por revisar</string>
     <string name="moderacion_vacio_texto">Cuando un comensal reporte una reseña, aparecerá aquí.</string>
+    <string name="moderacion_mantener">Mantener</string>
+    <string name="moderacion_eliminar">Eliminar reseña</string>
+    <string name="moderacion_eliminar_titulo">¿Eliminar la reseña de %1$s?</string>
+    <string name="moderacion_eliminar_texto">Dejará de verse y no contará en la calificación del local. Quedará registrado con tu usuario, la fecha y el motivo.</string>
+    <string name="moderacion_eliminar_confirmar">Eliminar</string>
+    <string name="moderacion_volver">Volver</string>
+    <string name="moderacion_mantenida">Se mantuvo la reseña de %1$s.</string>
+    <string name="moderacion_eliminada">Se eliminó la reseña de %1$s.</string>
+    <string name="moderacion_ok">OK</string>
 
     <string name="solicitudes_titulo">Solicitudes de locales</string>
     <string name="solicitudes_subtitulo">Aprueba solo negocios reales. Un local aprobado aparece en el mapa de inmediato.</string>
@@ -794,6 +803,7 @@
     <string name="error_motivo_faltante">Elige al menos un motivo del rechazo.</string>
     <string name="error_detalle_obligatorio">Si marcas «Otro», explica el motivo para que el local sepa qué corregir.</string>
     <string name="error_ya_revisada">Esta solicitud ya fue revisada. Vuelve a la lista para ver su estado.</string>
+    <string name="error_ya_moderada">Esta reseña ya fue revisada por otro administrador.</string>
 
     <string name="revisar_titulo">Revisar solicitud</string>
     <string name="revisar_categoria_cuenta">%1$s · cuenta %2$s</string>
