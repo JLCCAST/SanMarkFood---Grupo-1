@@ -590,6 +590,10 @@ La primera vez descarga el emulador de Firestore (unos 137 MB).
 
 Las pruebas unitarias van en `app/src/test/` de cada app, con la misma carpeta que el código que prueban, y se corren con `./gradlew :app:testDebugUnitTest`. Los casos de uso se prueban con repositorios falsos escritos a mano (sin Mockito). Los ViewModel también (SCRUM-140): se arman con sus casos de uso reales sobre repositorios falsos, y `presentation/ReglaDespachadorPrincipal.kt` cambia `Dispatchers.Main` por uno de prueba (`kotlinx-coroutines-test`) para que `viewModelScope` corra en la prueba. Hoy están el inicio de sesión de las dos apps y la revisión de la carta leída (M10). Si agregas un método a una interfaz de repositorio, agrégalo también a sus falsos: si no, las pruebas no compilan.
 
+**Pruebas de UI (SCRUM-141).** Están en `app-comensal/app/src/androidTest/` y prueban los tres flujos críticos con Compose Testing: el registro, el pedido (carrito, recojo y efectivo) y la reserva. Cada prueba arma la pantalla real con su ViewModel y repositorios falsos, sin Hilt ni Firebase. Se corren con `./gradlew :app:connectedDebugAndroidTest` y un celular conectado. Ojo al escribirlas: las etiquetas de `AuthTextField` van fuera del campo (se buscan los campos por orden), y los botones de los pies fijos («Confirmar pedido», «Solicitar reserva») no se desplazan, así que no llevan `performScrollTo()`.
+
+**Firebase Test Lab (SCRUM-142).** El 6 de diciembre pasaron en un Pixel 5 (API 30) una prueba Robo de San Mark, sin errores, y las 8 pruebas de instrumentación. Para repetirlas: `./gradlew :app:assembleDebug :app:assembleDebugAndroidTest` y, en Test Lab → San Mark → «Ejecutar una prueba» → «Instrumentación», subir `app-debug.apk` y `app-debug-androidTest.apk`. Test Lab cierra el 30 de septiembre de 2027; lo reemplaza Developer Device Platform de Google Cloud.
+
 ## Convenciones de código
 
 Para que el código de los tres integrantes se lea como si lo hubiera escrito una sola persona:
