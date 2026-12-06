@@ -78,6 +78,10 @@ service cloud.firestore {
       allow read: if esAdministrador();
     }
 
+    match /{ruta=**}/resenas/{pedidoId} {
+      allow read: if esAdministrador();
+    }
+
     match /reservas/{reservaId} {
       allow read: if participa(resource.data);
       allow write: if false;

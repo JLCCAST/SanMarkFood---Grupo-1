@@ -52,6 +52,14 @@
       ]
     },
     {
+      "collectionGroup": "resenas",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "moderacion.estado", "order": "ASCENDING" },
+        { "fieldPath": "moderacion.ultimoReporteEn", "order": "DESCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "reservas",
       "queryScope": "COLLECTION",
       "fields": [
