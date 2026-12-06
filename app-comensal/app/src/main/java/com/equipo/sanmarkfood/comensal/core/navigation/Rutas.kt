@@ -21,6 +21,9 @@ data object PanelComensal
 data class DetalleRestaurante(val restauranteId: String)
 
 @Serializable
+data class DetalleResenas(val restauranteId: String)
+
+@Serializable
 data object TuPedido
 
 @Serializable

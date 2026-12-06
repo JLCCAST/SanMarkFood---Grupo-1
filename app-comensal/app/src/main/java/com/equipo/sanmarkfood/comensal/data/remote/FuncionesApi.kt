@@ -22,6 +22,14 @@ interface FuncionesApi {
 
     @POST("eliminarCuenta")
     suspend fun eliminarCuenta(): CuentaEliminadaDto
+
+	@POST("denunciarResena")
+    suspend fun denunciarResena(
+        @Body denuncia: DenunciarResenaDto
+    ): ResenaDenunciadaDto
+
+@POST("listarResenas")
+suspend fun listarResenas(@Body solicitud: ListarResenasDto): ResenasDto
 }
 
 @Serializable
@@ -100,3 +108,38 @@ data class PedidoCreadoDto(
 
 @Serializable
 data class ErrorFuncionDto(val error: String)
+
+@Serializable
+data class ListarResenasDto(
+    val restauranteId: String,
+    val estrellas: Int? = null,
+)
+
+@Serializable
+data class ResenasDto(
+    val resenas: List<ResenaDto>,
+)
+
+@Serializable
+data class ResenaDto(
+    val id: String,
+    val comensalNombre: String,
+    val estrellas: Int,
+    val comentario: String? = null,
+    val respuesta: String? = null,
+    val creadoEn: Long? = null,
+)
+
+
+@Serializable
+data class DenunciarResenaDto(
+    val restauranteId: String,
+    val resenaId: String,
+    val motivo: String,
+)
+
+@Serializable
+data class ResenaDenunciadaDto(
+    val resenaId: String,
+    val denunciada: Boolean,
+)
