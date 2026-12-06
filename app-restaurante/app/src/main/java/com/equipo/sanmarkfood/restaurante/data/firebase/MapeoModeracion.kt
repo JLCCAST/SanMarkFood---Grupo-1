@@ -42,3 +42,5 @@ internal fun DocumentSnapshot.aAccionModeracion(): AccionModeracion? {
 }
 
 internal fun MotivoReporte.valor(): String = name.lowercase()
+
+internal const val MODERACION_PENDIENTE = "pendiente"

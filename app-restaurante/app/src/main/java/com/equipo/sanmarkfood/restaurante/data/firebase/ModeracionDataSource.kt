@@ -14,7 +14,7 @@ class ModeracionDataSource @Inject constructor(
 ) {
     fun observarPendientes(): Flow<List<ResenaReportada>> = callbackFlow {
         val registro = firestore.collectionGroup("resenas")
-            .whereEqualTo("moderacion.estado", ESTADO_PENDIENTE)
+            .whereEqualTo("moderacion.estado", MODERACION_PENDIENTE)
             .orderBy("moderacion.ultimoReporteEn", Query.Direction.DESCENDING)
             .addSnapshotListener { fotos, error ->
                 if (error != null) {
@@ -41,7 +41,6 @@ class ModeracionDataSource @Inject constructor(
     }
 
     private companion object {
-        const val ESTADO_PENDIENTE = "pendiente"
         const val MAX_HISTORIAL = 50L
     }
 }
