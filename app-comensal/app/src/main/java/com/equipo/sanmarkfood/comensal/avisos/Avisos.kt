@@ -26,8 +26,13 @@ fun crearCanalesDeAvisos(context: Context) {
         context.getString(R.string.canal_reservas),
         NotificationManager.IMPORTANCE_DEFAULT
     ).apply { description = context.getString(R.string.canal_reservas_descripcion) }
+    val resenas = NotificationChannel(
+        context.getString(R.string.canal_resenas_id),
+        context.getString(R.string.canal_resenas),
+        NotificationManager.IMPORTANCE_DEFAULT
+    ).apply { description = context.getString(R.string.canal_resenas_descripcion) }
     context.getSystemService(NotificationManager::class.java)
-        .createNotificationChannels(listOf(pedidos, reservas))
+        .createNotificationChannels(listOf(pedidos, reservas, resenas))
 }
 
 fun puedeMostrarAvisos(context: Context): Boolean =
