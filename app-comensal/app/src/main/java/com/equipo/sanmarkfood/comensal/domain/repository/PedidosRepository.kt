@@ -21,4 +21,6 @@ interface PedidosRepository {
     fun observarPedidosRecientes(comensalUid: String): Flow<List<Pedido>>
 
     suspend fun cancelarPedido(pedidoId: String)
+
+    fun observarHistorialPedidos(comensalUid: String): Flow<List<Pedido>>
 }
