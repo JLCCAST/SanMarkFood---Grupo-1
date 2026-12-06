@@ -1,6 +1,8 @@
 
 package com.equipo.sanmarkfood.comensal.presentation.chatbot
 
+import androidx.compose.ui.res.stringResource
+import com.equipo.sanmarkfood.comensal.R
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -70,7 +72,7 @@ fun ChatbotScreen(
                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
             )
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, "es-PE")
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "Habla ahora")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.chatbot_habla_ahora))
         }
     }
 
@@ -96,7 +98,7 @@ fun ChatbotScreen(
         } else {
             Toast.makeText(
                 context,
-                "Se necesita permiso para usar el micrófono",
+                context.getString(R.string.chatbot_permiso_microfono),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -126,12 +128,12 @@ fun ChatbotScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Asistente del restaurante") },
+                title = { Text(stringResource(R.string.chatbot_titulo)) },
                 navigationIcon = {
                     IconButton(onClick = onVolver) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Volver"
+                            contentDescription = stringResource(R.string.chatbot_volver)
                         )
                     }
                 }
@@ -146,8 +148,7 @@ fun ChatbotScreen(
         ) {
             if (estado.mensajes.isEmpty()) {
                 Text(
-                    text = "¡Hola! Soy el asistente virtual del restaurante. " +
-                            "Puedes preguntarme sobre horarios, carta, pedidos y reservas.",
+                    text = stringResource(R.string.chatbot_bienvenida),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.padding(vertical = 12.dp)
                 )
@@ -195,7 +196,7 @@ fun ChatbotScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             CircularProgressIndicator()
-                            Text("El asistente está respondiendo...")
+                            Text(stringResource(R.string.chatbot_respondiendo))
                         }
                     }
                 }
@@ -205,11 +206,11 @@ fun ChatbotScreen(
                 Text(
                     text = when (error) {
                         ErrorChatbot.SinConexion ->
-                            "No hay conexión. Inténtalo nuevamente."
+                            stringResource(R.string.chatbot_error_sin_conexion)
                         ErrorChatbot.SinRespuesta ->
-                            "No se recibió una respuesta. Inténtalo nuevamente."
+                            stringResource(R.string.chatbot_error_sin_respuesta)
                         ErrorChatbot.Desconocido ->
-                            "Ocurrió un error. Inténtalo nuevamente."
+                            stringResource(R.string.chatbot_error_desconocido)
                     },
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall
@@ -226,7 +227,7 @@ fun ChatbotScreen(
                     value = pregunta,
                     onValueChange = { pregunta = it },
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("Escribe tu pregunta...") },
+                    placeholder = { Text(stringResource(R.string.chatbot_placeholder)) },
                     enabled = !estado.cargando,
                     maxLines = 3,
                     keyboardOptions = KeyboardOptions(
@@ -253,7 +254,7 @@ fun ChatbotScreen(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Send,
-                        contentDescription = "Enviar pregunta",
+                        contentDescription = stringResource(R.string.chatbot_enviar),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }

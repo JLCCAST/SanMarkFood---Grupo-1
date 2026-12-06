@@ -444,7 +444,7 @@ if (promedio != null && restaurante.totalResenas > 0) {
         onClick = onVerResenas,
         modifier = Modifier.align(Alignment.Start)
     ) {
-        Text("Ver todas las reseñas")
+        Text(stringResource(R.string.descubrimiento_ver_resenas))
     }
 } else {
     Text(
@@ -457,7 +457,7 @@ if (promedio != null && restaurante.totalResenas > 0) {
         onClick = onVerResenas,
         modifier = Modifier.align(Alignment.Start)
     ) {
-        Text("Ver todas las reseñas")
+        Text(stringResource(R.string.descubrimiento_ver_resenas))
     }
 }
 

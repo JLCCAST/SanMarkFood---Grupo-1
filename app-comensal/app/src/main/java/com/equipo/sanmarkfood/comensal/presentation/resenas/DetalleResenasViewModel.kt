@@ -1,6 +1,8 @@
 
 package com.equipo.sanmarkfood.comensal.presentation.resenas
 
+import androidx.annotation.StringRes
+import com.equipo.sanmarkfood.comensal.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.equipo.sanmarkfood.comensal.domain.model.resenas.DenunciaResena
@@ -20,9 +22,9 @@ data class DetalleResenasUiState(
     val resenas: List<Resena> = emptyList(),
     val estrellasSeleccionadas: Int? = null,
     val cargando: Boolean = false,
-    val error: String? = null,
+    @StringRes val error: Int? = null,
     val denunciando: Boolean = false,
-    val mensajeDenuncia: String? = null,
+    @StringRes val mensajeDenuncia: Int? = null,
 )
 
 @HiltViewModel
@@ -66,7 +68,7 @@ class DetalleResenasViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         denunciando = false,
-                        mensajeDenuncia = "La denuncia se registró correctamente.",
+                        mensajeDenuncia = R.string.resenas_denuncia_ok,
                     )
                 }
             } catch (error: ErrorDenunciarResena) {
@@ -75,17 +77,17 @@ class DetalleResenasViewModel @Inject constructor(
                         denunciando = false,
                         mensajeDenuncia = when (error) {
                             ErrorDenunciarResena.SinConexion ->
-                                "Sin conexión a internet."
+                                R.string.resenas_error_sin_conexion
                             ErrorDenunciarResena.YaDenunciada ->
-                                "Ya denunciaste esta reseña."
+                                R.string.resenas_ya_denunciada
                             ErrorDenunciarResena.NoEncontrada ->
-                                "La reseña ya no está disponible."
+                                R.string.resenas_no_encontrada
                             ErrorDenunciarResena.NoAutorizado ->
-                                "No tienes permiso para denunciar esta reseña."
+                                R.string.resenas_no_autorizado
                             ErrorDenunciarResena.DatosInvalidos ->
-                                "El motivo de la denuncia no es válido."
+                                R.string.resenas_motivo_invalido
                             ErrorDenunciarResena.Desconocido ->
-                                "No se pudo registrar la denuncia."
+                                R.string.resenas_denuncia_error
                         },
                     )
                 }
@@ -93,7 +95,7 @@ class DetalleResenasViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         denunciando = false,
-                        mensajeDenuncia = "Ocurrió un error inesperado al denunciar.",
+                        mensajeDenuncia = R.string.resenas_denuncia_error,
                     )
                 }
             }
@@ -119,11 +121,11 @@ class DetalleResenasViewModel @Inject constructor(
                     it.copy(
                         cargando = false,
                         error = when (error) {
-                            ErrorListarResenas.SinConexion -> "Sin conexión a internet."
-                            ErrorListarResenas.SesionInvalida -> "Tu sesión no es válida."
-                            ErrorListarResenas.LocalNoDisponible -> "El restaurante no está disponible."
-                            ErrorListarResenas.DatosInvalidos -> "No se pudieron validar los datos."
-                            ErrorListarResenas.Desconocido -> "Ocurrió un error al cargar las reseñas."
+                            ErrorListarResenas.SinConexion -> R.string.resenas_error_sin_conexion
+                            ErrorListarResenas.SesionInvalida -> R.string.resenas_sesion_invalida
+                            ErrorListarResenas.LocalNoDisponible -> R.string.resenas_local_no_disponible
+                            ErrorListarResenas.DatosInvalidos -> R.string.resenas_datos_invalidos
+                            ErrorListarResenas.Desconocido -> R.string.resenas_error_cargar
                         }
                     )
                 }
@@ -131,7 +133,7 @@ class DetalleResenasViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         cargando = false,
-                        error = "Ocurrió un error inesperado al cargar las reseñas."
+                        error = R.string.resenas_error_cargar
                     )
                 }
             }

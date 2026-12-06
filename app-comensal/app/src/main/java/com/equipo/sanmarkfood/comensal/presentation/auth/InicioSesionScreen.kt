@@ -41,7 +41,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.equipo.sanmarkfood.comensal.R
 import com.equipo.sanmarkfood.comensal.domain.model.auth.ErrorAuth
@@ -110,8 +109,7 @@ fun InicioSesionScreen(
                         withStyle(SpanStyle(color = colors.secondary)) { append(marcaFood) }
                     },
                     color = colors.inverseOnSurface,
-                    fontSize = 40.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    style = MaterialTheme.typography.displayMedium
                 )
                 Text(
                     text = stringResource(R.string.login_eslogan),

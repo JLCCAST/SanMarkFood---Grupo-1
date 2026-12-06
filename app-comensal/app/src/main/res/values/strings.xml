@@ -682,4 +682,46 @@
     <string name="historial_sin_items_mensaje">Los platos de este pedido ya no están disponibles en la carta actual del restaurante.</string>
     <string name="historial_entendido">Entendido</string>
 
+    <!-- Chatbot (HU11) -->
+    <string name="chatbot_titulo">Asistente del restaurante</string>
+    <string name="chatbot_volver">Volver</string>
+    <string name="chatbot_bienvenida">¡Hola! Soy el asistente virtual del restaurante. Puedes preguntarme sobre horarios, carta, pedidos y reservas.</string>
+    <string name="chatbot_respondiendo">El asistente está respondiendo…</string>
+    <string name="chatbot_placeholder">Escribe tu pregunta…</string>
+    <string name="chatbot_enviar">Enviar pregunta</string>
+    <string name="chatbot_habla_ahora">Habla ahora</string>
+    <string name="chatbot_permiso_microfono">Se necesita permiso para usar el micrófono</string>
+    <string name="chatbot_error_sin_conexion">No hay conexión. Inténtalo nuevamente.</string>
+    <string name="chatbot_error_sin_respuesta">No se recibió una respuesta. Inténtalo nuevamente.</string>
+    <string name="chatbot_error_desconocido">Ocurrió un error. Inténtalo nuevamente.</string>
+
+    <!-- Reseñas del local (HU22) -->
+    <string name="descubrimiento_ver_resenas">Ver todas las reseñas</string>
+    <string name="resenas_volver">← Volver</string>
+    <string name="resenas_titulo">Reseñas del restaurante</string>
+    <string name="resenas_filtrar">Filtrar por calificación</string>
+    <string name="resenas_todas">Todas</string>
+    <string name="resenas_estrellas">%1$d ★</string>
+    <string name="resenas_calificacion">%1$s (%2$d/5)</string>
+    <string name="resenas_vacio">Todavía no hay reseñas para esta selección.</string>
+    <string name="resenas_respuesta_local">Respuesta del restaurante</string>
+    <string name="resenas_denunciar">Denunciar reseña</string>
+    <string name="resenas_elige_motivo">Selecciona el motivo de la denuncia:</string>
+    <string name="resenas_motivo_ofensivo">Contenido ofensivo</string>
+    <string name="resenas_motivo_falso">Información falsa</string>
+    <string name="resenas_motivo_spam">Spam</string>
+    <string name="resenas_motivo_otro">Otro</string>
+    <string name="resenas_enviar_denuncia">Enviar denuncia</string>
+    <string name="resenas_cancelar">Cancelar</string>
+    <string name="resenas_denuncia_ok">La denuncia se registró correctamente.</string>
+    <string name="resenas_ya_denunciada">Ya denunciaste esta reseña.</string>
+    <string name="resenas_no_encontrada">La reseña ya no está disponible.</string>
+    <string name="resenas_no_autorizado">No tienes permiso para denunciar esta reseña.</string>
+    <string name="resenas_motivo_invalido">El motivo de la denuncia no es válido.</string>
+    <string name="resenas_denuncia_error">No se pudo registrar la denuncia.</string>
+    <string name="resenas_error_sin_conexion">Sin conexión a internet.</string>
+    <string name="resenas_sesion_invalida">Tu sesión no es válida.</string>
+    <string name="resenas_local_no_disponible">El restaurante no está disponible.</string>
+    <string name="resenas_datos_invalidos">No se pudieron validar los datos.</string>
+    <string name="resenas_error_cargar">Ocurrió un error al cargar las reseñas.</string>
 </resources>
