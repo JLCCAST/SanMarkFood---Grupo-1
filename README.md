@@ -37,18 +37,18 @@ Jose Chuque · Camila Bada · Rodrigo Puente
 
 Mínimos obligatorios según el sílabo. Se marcan conforme se implementan de verdad (el estado detallado por historia de usuario vive en Jira, no aquí):
 
-- [ ] Autenticación (Firebase Auth) — ambas apps + rol administrador. Hecha en la App Restaurante (HU01, incluido el rol administrador); falta la App Comensal (HU05)
-- [ ] Mínimo 3 procesos de negocio (el proyecto cubre 6: gestión de restaurante, descubrimiento, reservas, pedidos, reseñas, moderación/admin)
-- [ ] Uso de herramientas Firebase (Auth, Firestore, Storage, Cloud Messaging, Cloud Functions, Test Lab)
-- [ ] Material Design 3 con paleta de colores propia — tema (colores, tipografía, modo oscuro) ya implementado y aplicado en las pantallas de cuenta de la App Restaurante; falta el resto de pantallas
-- [ ] Arquitectura MVVM + Clean Code (`data` / `domain` / `presentation` en cada app) — ya en uso en la App Restaurante (HU01)
-- [x] Corrutinas + Retrofit (consumo de las Cloud Functions del equipo y de Geocoding API) — en las dos apps: pedidos del restaurante (HU09) y pedido del comensal con Geocoding (HU08)
+- [x] Autenticación (Firebase Auth) — en las dos apps, con correo y con Google, y el rol administrador en la App Restaurante (HU01, HU05, HU23)
+- [x] Mínimo 3 procesos de negocio — el proyecto cubre 6: gestión del restaurante, descubrimiento, pedidos, reservas, reseñas y moderación/administración
+- [x] Uso de herramientas Firebase — Auth, Firestore, Storage, Cloud Messaging, Cloud Functions, App Check, AI Logic, Hosting y Test Lab (Robo y 8 pruebas de UI en un Pixel 5, HU17)
+- [x] Material Design 3 con paleta de colores propia — tema con colores, tipografía y modo oscuro en las dos apps (`ui/theme/`), aplicado en todas las pantallas
+- [x] Arquitectura MVVM + Clean Code (`data` / `domain` / `presentation` en cada app) — en las dos apps, con ViewModel + `StateFlow` y repositorios detrás de interfaces
+- [x] Corrutinas + Retrofit — las Cloud Functions del equipo y Geocoding API, en las dos apps (HU07 a HU10)
 - [x] WorkManager — en la App Comensal: el recordatorio de la reserva (HU10)
 - [x] SQLite (Room) — en las dos apps: el borrador del menú del día (HU04) y el carrito del comensal (HU08)
-- [ ] Dashboards (restaurante y administrador) — los dos hechos con Vico: el del administrador (HU26, pedidos por semana) y el del restaurante (HU13, pedidos por día o semana y evolución de la calificación, más indicadores y platos más pedidos); falta probar el del restaurante en el celular
-- [ ] Mínimo 3 recursos del móvil (cámara, GPS, biometría, micrófono — el proyecto cubre los 4) — cámara hecha en la App Restaurante (HU04, CameraX); GPS (HU06) y biometría al pagar (HU08) hechos en la App Comensal
-- [ ] Mínimo 3 funcionalidades de IA (el proyecto cubre 4: digitalización de carta, chatbot con voz, resumen de reseñas, alerta de reseñas negativas) — digitalización hecha para la pizarra del menú del día y para la carta (HU04, Gemini con Firebase AI Logic). Resumen de reseñas (HU14) y alerta de reseñas negativas (HU15) hechas, con Gemini en las Cloud Functions
-- [ ] Despliegue en Google Play Store (2 apps)
+- [x] Dashboards con Vico — el del restaurante (HU13: indicadores, pedidos por día o semana, platos más pedidos y evolución de la calificación) y el del administrador (HU26)
+- [x] Mínimo 3 recursos del móvil — los 4: cámara (HU04, CameraX), GPS (HU06), biometría al pagar (HU08) y micrófono en el chatbot (HU11)
+- [x] Mínimo 3 funcionalidades de IA — las 4, con Gemini: lectura de la pizarra y de la carta (HU04), chatbot con voz (HU11), resumen de reseñas (HU14) y alerta de reseñas negativas (HU15)
+- [ ] Despliegue en Google Play Store (2 apps) — las dos en prueba cerrada (HU18); la prueba abierta exige 12 testers durante 14 días y el acceso a producción, que todavía no se cumplen
 
 ## Stack tecnológico
 
